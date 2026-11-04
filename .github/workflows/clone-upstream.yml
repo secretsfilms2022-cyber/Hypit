@@ -12,23 +12,27 @@ jobs:
   clone:
     runs-on: ubuntu-latest
     steps:
-      - name: Clone upstream repository
+      - name: Checkout target repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Import complete upstream Git history
         run: |
-          set -e
-          rm -rf /tmp/source
-          git clone https://github.com/hypit-ai/hypit.git /tmp/source
-      - name: Replace target contents and push
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -e
-          rm -rf /tmp/work
-          git clone https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git /tmp/work
-          cd /tmp/work
+          set -euo pipefail
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp -a /tmp/source/. .
-          git add -A
-          git commit -m "Clone upstream hypit-ai/hypit completely" || true
-          git push origin main
+
+          git remote add upstream https://github.com/hypit-ai/hypit.git
+          git fetch upstream --prune --tags '+refs/heads/*:refs/remotes/upstream/*'
+
+          for ref in $(git for-each-ref --format='%(refname)' refs/remotes/upstream/); do
+            branch="${ref#refs/remotes/upstream/}"
+            git push --force origin "${ref}:refs/heads/${branch}"
+          done
+
+          git push --force origin --tags
+
+          echo "Upstream Hypit has been transferred to ${GITHUB_REPOSITORY}."
