@@ -15,9 +15,9 @@ jobs:
       - name: Clone upstream repository
         run: |
           set -e
-          rm -rf /tmp/upstream
-          git clone --mirror https://github.com/hypit-ai/hypit.git /tmp/upstream.git
-      - name: Push complete clone into this repository
+          rm -rf /tmp/source
+          git clone https://github.com/hypit-ai/hypit.git /tmp/source
+      - name: Replace target contents and push
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -27,14 +27,7 @@ jobs:
           cd /tmp/work
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git remote remove origin
-          git remote add origin https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git
-          git fetch --all --prune
-          git reset --hard origin/main
-          git clean -fdx
-          rm -rf /tmp/source
-          git clone https://github.com/hypit-ai/hypit.git /tmp/source
-          rm -rf ./* ./.??* 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp -a /tmp/source/. .
           git add -A
           git commit -m "Clone upstream hypit-ai/hypit completely" || true
