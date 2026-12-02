@@ -1,0 +1,70 @@
+import React, { useMemo, useState } from 'react';
+import { Search, Sparkles, ArrowRight, Globe2, GraduationCap, BriefcaseBusiness, Plane, ShieldCheck, ChevronRight, X } from 'lucide-react';
+
+export default function AdvancedExperience({ destinations=[], countryExperience={}, visaOptions={}, onOpenCountry, onContact }) {
+  const [query,setQuery]=useState('');
+  const [searchOpen,setSearchOpen]=useState(false);
+  const [step,setStep]=useState(0);
+  const [goal,setGoal]=useState('Study');
+  const [field,setField]=useState('Computer Science');
+  const [budget,setBudget]=useState('₹10–20L');
+  const [selected,setSelected]=useState(['uk','canada','australia']);
+  const [visaFilter,setVisaFilter]=useState('All');
+
+  const data=useMemo(()=>destinations.map(d=>({...d,experience:countryExperience[d.id],visas:visaOptions[d.id]?.visas||[]})),[destinations,countryExperience,visaOptions]);
+  const results=useMemo(()=>{const q=query.trim().toLowerCase();return (q?data.filter(d=>[d.name,d.shortLabel,d.experience?.capital].filter(Boolean).join(' ').toLowerCase().includes(q)):data).slice(0,10)},[query,data]);
+  const recommendations=useMemo(()=>data.map(d=>{let s=72;if(goal==='Study'&&['uk','canada','australia','germany','ireland','new-zealand'].includes(d.id))s+=12;if(goal==='Work'&&['uk','australia','germany','ireland'].includes(d.id))s+=10;if(goal==='Visit'&&['uk','australia','uae','france','italy'].includes(d.id))s+=9;if(field==='Computer Science'&&['uk','canada','germany','usa'].includes(d.id))s+=6;if(budget==='Under ₹10L'&&['germany','italy','france'].includes(d.id))s+=5;return {...d,score:Math.min(s,98)}}).sort((a,b)=>b.score-a.score).slice(0,3),[data,goal,field,budget]);
+  const compare=selected.map(id=>data.find(d=>d.id===id)).filter(Boolean);
+  const toggle=id=>setSelected(p=>p.includes(id)?(p.length>2?p.filter(x=>x!==id):p):(p.length<4?[...p,id]:p));
+
+  return <div className="space-y-20">
+    <section className="relative overflow-hidden rounded-[36px] border border-white/10 bg-[#07142B] p-7 sm:p-12 shadow-[0_30px_100px_rgba(0,0,0,.28)]">
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_80%_20%,rgba(53,199,255,.14),transparent_30%),radial-gradient(circle_at_15%_80%,rgba(41,217,138,.13),transparent_32%)]"/>
+      <div className="relative grid lg:grid-cols-[1.1fr_.9fr] gap-10 items-center">
+        <div>
+          <div className="inline-flex items-center gap-2 px-3 py-2 rounded-full border border-[#29D98A]/20 bg-[#29D98A]/[.06] text-[#29D98A] text-[10px] uppercase tracking-[.22em] font-bold"><Sparkles className="w-3.5 h-3.5"/>Northway Global Command Center</div>
+          <h2 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight">Explore the world.<br/><span className="font-serif italic text-[#29D98A]">Plan your next chapter.</span></h2>
+          <p className="mt-5 max-w-2xl text-white/65 leading-7">Search destinations, compare countries and explore visa information from one premium experience.</p>
+          <button onClick={()=>setSearchOpen(true)} className="mt-7 w-full flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[.05] px-4 py-4 text-left hover:bg-white/[.08] transition"><Search className="w-5 h-5 text-[#29D98A]"/><span className="text-sm text-white/45">Where do you want your journey to take you?</span><kbd className="ml-auto hidden sm:block rounded-lg border border-white/10 px-2 py-1 text-[10px] text-white/35">CTRL K</kbd></button>
+        </div>
+        <div className="relative min-h-[300px] rounded-[30px] border border-white/10 bg-[#050B1D]/70 overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(53,199,255,.14),transparent_42%)]"/>
+          {['uk','canada','australia','germany'].map((id,i)=>{const d=data.find(x=>x.id===id);if(!d)return null;const pos=[['18%','65%'],['70%','28%'],['72%','72%'],['54%','43%']][i];return <button key={id} style={{left:pos[0],top:pos[1]}} onClick={()=>onOpenCountry?.(id)} className="absolute -translate-x-1/2 -translate-y-1/2 group"><span className="block w-3 h-3 rounded-full bg-[#29D98A] shadow-[0_0_0_8px_rgba(41,217,138,.08),0_0_24px_rgba(41,217,138,.7)] group-hover:scale-150 transition-transform"/><span className="mt-2 block text-[9px] uppercase tracking-[.18em] text-white/55 whitespace-nowrap">{d.shortLabel||d.name}</span></button>})}
+          <div className="absolute left-[18%] top-[65%] w-[55%] h-px rotate-[-25deg] origin-left bg-gradient-to-r from-[#29D98A] to-transparent opacity-60"/>
+          <div className="absolute left-[18%] top-[65%] w-[60%] h-px rotate-[10deg] origin-left bg-gradient-to-r from-[#35C7FF] to-transparent opacity-40"/>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div className="flex flex-wrap items-end justify-between gap-5 mb-8"><div><p className="text-[10px] tracking-[.28em] uppercase text-[#29D98A] font-bold">Personalized discovery</p><h2 className="mt-2 text-3xl sm:text-4xl font-semibold">Find Your Northway Path</h2></div><span className="text-xs text-white/35">Preliminary guidance — not a visa/admission decision</span></div>
+      <div className="grid lg:grid-cols-[.75fr_1.25fr] gap-6">
+        <div className="rounded-[30px] border border-white/10 bg-white/[.035] p-6">
+          <div className="flex gap-2 mb-7">{['Goal','Field','Budget'].map((x,i)=><React.Fragment key={x}><span className={i<=step?'w-8 h-8 rounded-full bg-[#29D98A] text-[#04111f] flex items-center justify-center text-xs font-bold':'w-8 h-8 rounded-full border border-white/10 text-white/35 flex items-center justify-center text-xs'}>{i+1}</span>{i<2&&<span className="h-px flex-1 bg-white/10 mt-4"/>}</React.Fragment>)}</div>
+          {step===0&&<Choice title="What are you planning?" value={goal} options={['Study','Work','Visit','Migrate','Unsure']} onChange={setGoal}/>}
+          {step===1&&<Choice title="Preferred field?" value={field} options={['Computer Science','Engineering','Business','Healthcare','Management','Arts']} onChange={setField}/>}
+          {step===2&&<Choice title="Indicative budget?" value={budget} options={['Under ₹10L','₹10–20L','₹20–30L','₹30L+']} onChange={setBudget}/>}
+          <div className="flex gap-3 mt-8">{step>0&&<button onClick={()=>setStep(x=>x-1)} className="px-4 py-3 rounded-xl border border-white/10 text-sm">Back</button>}{step<2?<button onClick={()=>setStep(x=>x+1)} className="ml-auto px-5 py-3 rounded-xl bg-gradient-to-r from-[#16A765] to-[#29D98A] text-[#04111f] text-sm font-bold">Continue <ArrowRight className="inline w-4 h-4 ml-1"/></button>:<button onClick={()=>setStep(0)} className="ml-auto px-5 py-3 rounded-xl border border-[#29D98A]/30 text-[#29D98A] text-sm font-semibold">Refine</button>}</div>
+        </div>
+        <div className="grid sm:grid-cols-3 gap-4">{recommendations.map((d,i)=><article key={d.id} className="group relative overflow-hidden min-h-[360px] rounded-[30px] border border-white/10 bg-[#08142A]"><img src={d.experience?.gallery?.[i]||d.experience?.gallery?.[0]} alt={d.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 transition-transform duration-700"/><div className="absolute inset-0 bg-gradient-to-t from-[#030914] via-[#030914]/50 to-transparent"/><div className="absolute inset-x-5 bottom-5"><div className="text-3xl">{d.experience?.flag||d.flag||'🌍'}</div><h3 className="mt-2 text-xl font-semibold">{d.name}</h3><p className="text-xs text-white/55">{d.experience?.capital} • {d.experience?.continent}</p><div className="mt-4 flex items-center justify-between"><span className="text-[10px] uppercase tracking-[.16em] text-[#29D98A]">{d.score}% preliminary fit</span><button onClick={()=>onOpenCountry?.(d.id)} className="inline-flex items-center gap-1 text-xs font-semibold">Explore <ArrowRight className="w-3.5 h-3.5"/></button></div></div></article>)}</div>
+      </div>
+    </section>
+
+    <section>
+      <div className="flex items-end justify-between gap-5 mb-8"><div><p className="text-[10px] tracking-[.28em] uppercase text-[#29D98A] font-bold">Compare destinations</p><h2 className="mt-2 text-3xl sm:text-4xl font-semibold">Choose your world</h2></div><span className="text-xs text-white/35">Select 2–4 countries</span></div>
+      <div className="flex flex-wrap gap-2 mb-5">{data.slice(0,12).map(d=><button key={d.id} onClick={()=>toggle(d.id)} className={selected.includes(d.id)?'px-3 py-2 rounded-full bg-[#29D98A]/15 border border-[#29D98A]/30 text-[#29D98A] text-xs':'px-3 py-2 rounded-full border border-white/10 text-white/45 text-xs hover:text-white'}>{d.experience?.flag||d.flag||'🌍'} {d.shortLabel||d.name}</button>)}</div>
+      <div className="grid md:grid-cols-3 xl:grid-cols-4 gap-4">{compare.map(d=><article key={d.id} className="rounded-[28px] border border-white/10 bg-white/[.035] p-5 hover:-translate-y-1 transition-transform"><div className="text-3xl">{d.experience?.flag||'🌍'}</div><h3 className="mt-3 font-semibold">{d.name}</h3><p className="text-xs text-white/40 mt-1">{d.experience?.capital} • {d.experience?.currency}</p><div className="mt-5 space-y-3 text-xs"><Row icon={<GraduationCap/>} label="Study" value="Pathways"/><Row icon={<BriefcaseBusiness/>} label="Career" value="Explore"/><Row icon={<Plane/>} label="Tourism" value={(d.experience?.gallery?.length||0)+' highlights'}/><Row icon={<ShieldCheck/>} label="Visa" value={d.visas.length+' routes'}/></div><button onClick={()=>onOpenCountry?.(d.id)} className="mt-5 w-full rounded-xl border border-white/10 py-2.5 text-xs font-semibold hover:border-[#29D98A]/30">Open country <ArrowRight className="inline w-3.5 h-3.5 ml-1"/></button></article>)}</div>
+    </section>
+
+    <section className="rounded-[34px] border border-white/10 bg-gradient-to-br from-[#0A1633] to-[#07101F] p-6 sm:p-10">
+      <div className="flex flex-wrap items-end justify-between gap-5 mb-7"><div><p className="text-[10px] tracking-[.28em] uppercase text-[#29D98A] font-bold">Immigration intelligence</p><h2 className="mt-2 text-3xl sm:text-4xl font-semibold">Visa options, without the guesswork.</h2></div><ShieldCheck className="w-8 h-8 text-[#29D98A]"/></div>
+      <div className="flex flex-wrap gap-2 mb-6">{['All','Study','Work','Tourism','Business','Family','Residency','Transit'].map(x=><button key={x} onClick={()=>setVisaFilter(x)} className={visaFilter===x?'px-3 py-2 rounded-full bg-[#29D98A] text-[#04111f] text-xs font-bold':'px-3 py-2 rounded-full border border-white/10 text-white/45 text-xs'}>{x}</button>)}</div>
+      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">{compare.flatMap(d=>d.visas.filter(v=>visaFilter==='All'||v.category===visaFilter).slice(0,3).map(v=>({...v,country:d}))).slice(0,9).map(v=><article key={v.country.id+'-'+v.name} className="rounded-[26px] border border-white/10 bg-black/20 p-5 hover:border-[#29D98A]/25 transition-colors"><div className="flex items-start justify-between gap-3"><div><span className="text-2xl">{v.icon||'🛂'}</span><p className="mt-3 text-[10px] uppercase tracking-[.18em] text-[#29D98A]">{v.country.experience?.flag} {v.country.name} • {v.category}</p><h3 className="mt-1 font-semibold">{v.name}</h3></div>{v.source&&<a href={v.source} target="_blank" rel="noopener noreferrer" onClick={e=>e.stopPropagation()} className="text-white/25 hover:text-[#29D98A]" title="Official source"><Globe2 className="w-4 h-4"/></a>}</div><p className="mt-3 text-sm leading-6 text-white/55">{v.description}</p></article>)}</div>
+      <p className="mt-6 text-[11px] text-white/35">Visa rules, fees, processing times and eligibility can change. Verify current requirements with the relevant official authority before applying.</p>
+    </section>
+
+    {searchOpen&&<div className="fixed inset-0 z-[100] bg-[#020713]/80 backdrop-blur-xl p-4 sm:p-8 flex items-start justify-center" onClick={()=>setSearchOpen(false)}><div className="w-full max-w-3xl mt-10 rounded-[30px] border border-white/10 bg-[#07142B] shadow-[0_40px_120px_rgba(0,0,0,.5)] overflow-hidden" onClick={e=>e.stopPropagation()}><div className="flex items-center gap-3 p-5 border-b border-white/10"><Search className="w-5 h-5 text-[#29D98A]"/><input autoFocus value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>e.key==='Escape'&&setSearchOpen(false)} placeholder="Search countries, destinations or cities..." className="flex-1 bg-transparent outline-none text-white placeholder:text-white/25"/><button onClick={()=>setSearchOpen(false)}><X className="w-5 h-5 text-white/45"/></button></div><div className="max-h-[65vh] overflow-y-auto p-3">{results.map(d=><button key={d.id} onClick={()=>{setSearchOpen(false);onOpenCountry?.(d.id)}} className="w-full flex items-center gap-4 p-4 rounded-2xl text-left hover:bg-white/[.05] transition"><span className="text-3xl">{d.experience?.flag||d.flag||'🌍'}</span><div className="flex-1"><p className="font-semibold">{d.name}</p><p className="text-xs text-white/40">{d.experience?.capital} • {d.experience?.continent}</p></div><ChevronRight className="w-4 h-4 text-white/20"/></button>)}</div></div></div>}
+  </div>;
+}
+function Choice({title,value,options,onChange}) { return <div><h3 className="text-2xl font-semibold">{title}</h3><div className="mt-5 grid grid-cols-2 gap-3">{options.map(o=><button key={o} onClick={()=>onChange(o)} className={value===o?'rounded-2xl border border-[#29D98A]/40 bg-[#29D98A]/10 p-4 text-left text-sm text-[#29D98A]':'rounded-2xl border border-white/10 bg-white/[.02] p-4 text-left text-sm text-white/60 hover:text-white hover:bg-white/[.04]'}>{o}</button>)}</div></div>; }
+function Row({icon,label,value}) { return <div className="flex items-center gap-3"><span className="text-[#29D98A] [&>svg]:w-4 [&>svg]:h-4">{icon}</span><span className="text-white/35">{label}</span><span className="ml-auto text-white/70 text-right">{value}</span></div>; }
