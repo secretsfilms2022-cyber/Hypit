@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import AdvancedExperience from './AdvancedExperience';
 import {
   GraduationCap,
   Globe,
@@ -2558,6 +2559,7 @@ export default function App() {
         return (
           <>
             {renderHero()}
+            <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20"><AdvancedExperience destinations={DESTINATIONS} countryExperience={COUNTRY_EXPERIENCE} visaOptions={VISA_OPTIONS} onOpenCountry={openDestination} onContact={() => navigateTo('contact')} /></div>
             {renderIntroduction()}
             {renderAboutSection(false)}
             {renderServicesSection(false)}
