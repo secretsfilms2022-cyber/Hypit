@@ -114,7 +114,7 @@ export default function AdvancedExperience({ destinations=[], countryExperience=
     </section>
 
     {searchOpen&&<div className="fixed inset-0 z-[100] bg-[#020713]/80 backdrop-blur-xl p-4 sm:p-8 flex items-start justify-center" onClick={()=>setSearchOpen(false)}><div className="w-full max-w-3xl mt-10 rounded-[30px] border border-white/10 bg-[#07142B] shadow-[0_40px_120px_rgba(0,0,0,.5)] overflow-hidden" onClick={e=>e.stopPropagation()}><div className="flex items-center gap-3 p-5 border-b border-white/10"><Search className="w-5 h-5 text-[#29D98A]"/><input autoFocus value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>e.key==='Escape'&&setSearchOpen(false)} placeholder="Search countries, destinations or cities..." className="flex-1 bg-transparent outline-none text-white placeholder:text-white/25"/><button onClick={()=>setSearchOpen(false)}><X className="w-5 h-5 text-white/45"/></button></div><div className="max-h-[65vh] overflow-y-auto p-3">{results.map(d=><button key={d.id} onClick={()=>{setSearchOpen(false);onOpenCountry?.(d.id)}} className="w-full flex items-center gap-4 p-4 rounded-2xl text-left hover:bg-white/[.05] transition"><span className="text-3xl">{d.experience?.flag||d.flag||'🌍'}</span><div className="flex-1"><p className="font-semibold">{d.name}</p><p className="text-xs text-white/40">{d.experience?.capital} • {d.experience?.continent}</p></div><ChevronRight className="w-4 h-4 text-white/20"/></button>)}</div></div></div>}
-  </div>{activeVideo&&<VideoLightbox video={activeVideo} onClose={()=>setActiveVideo(null)}/>} 
+  {activeVideo&&<VideoLightbox video={activeVideo} onClose={()=>setActiveVideo(null)}/>} 
   </div>;
 }
 
