@@ -2732,7 +2732,7 @@ export default function App() {
       <main className={sidebarCollapsed ? "transition-[margin] duration-500 ease-[cubic-bezier(.16,1,.3,1)] lg:ml-[82px]" : "transition-[margin] duration-500 ease-[cubic-bezier(.16,1,.3,1)] lg:ml-[286px]"}>{renderMainContent()}</main>
 
       {/* 5-Column Deep Navy Footer */}
-      <footer className={sidebarCollapsed ? "lg:ml-[82px] transition-[margin] duration-500 bg-[#09132B] border-t border-[#26B868]/30 text-[#E5ECF6]/80 pt-16 pb-10" : "lg:ml-[286px] transition-[margin] duration-500 bg-[#09132B] border-t border-[#26B868]/30 text-[#E5ECF6]/80 pt-16 pb-10"} border-t border-[#26B868]/30 text-[#E5ECF6]/80 pt-16 pb-10">
+      <footer className={sidebarCollapsed ? "lg:ml-[82px] transition-[margin] duration-500 bg-[#09132B] border-t border-[#26B868]/30 text-[#E5ECF6]/80 pt-16 pb-10" : "lg:ml-[286px] transition-[margin] duration-500 bg-[#09132B] border-t border-[#26B868]/30 text-[#E5ECF6]/80 pt-16 pb-10"}>
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 pb-14 border-b border-white/10">
             <div className="lg:col-span-1 space-y-4">
