@@ -2676,6 +2676,10 @@ export default function App() {
               );
             })}
           </nav>
+          <button onClick={() => currentView === 'destination-detail' ? document.getElementById('country-visas')?.scrollIntoView({behavior:'smooth', block:'start'}) : navigateTo('destinations')} title={sidebarCollapsed ? 'Visa Options' : undefined} className="group relative w-full flex items-center gap-3 rounded-2xl px-3 py-3 text-left text-white/60 hover:text-white hover:bg-white/[0.045] border border-transparent">
+            <span className="w-9 h-9 shrink-0 rounded-xl flex items-center justify-center border border-white/10 bg-white/[0.025] text-white/55 group-hover:text-[#29D98A]"><ShieldCheck className="w-4 h-4" /></span>
+            {!sidebarCollapsed && <span className="text-[12px] font-semibold tracking-wide whitespace-nowrap">Visa Options</span>}
+          </button>
           <div className="my-5 border-t border-white/10" />
           <p className={sidebarCollapsed ? 'hidden' : 'px-3 mb-2 text-[9px] uppercase tracking-[0.25em] text-[#29D98A] font-bold'}>🌍 Explore Destinations</p>
           <div className="space-y-1">
