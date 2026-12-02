@@ -2644,3 +2644,4 @@ export default function App() {
       {renderLegalModal()}
     </div>
   );
+}
