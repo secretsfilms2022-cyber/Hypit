@@ -16,6 +16,7 @@ export default function AdvancedExperience({ destinations=[], countryExperience=
   const recommendations=useMemo(()=>data.map(d=>{let s=72;if(goal==='Study'&&['uk','canada','australia','germany','ireland','new-zealand'].includes(d.id))s+=12;if(goal==='Work'&&['uk','australia','germany','ireland'].includes(d.id))s+=10;if(goal==='Visit'&&['uk','australia','uae','france','italy'].includes(d.id))s+=9;if(field==='Computer Science'&&['uk','canada','germany','usa'].includes(d.id))s+=6;if(budget==='Under ₹10L'&&['germany','italy','france'].includes(d.id))s+=5;return {...d,score:Math.min(s,98)}}).sort((a,b)=>b.score-a.score).slice(0,3),[data,goal,field,budget]);
   const compare=selected.map(id=>data.find(d=>d.id===id)).filter(Boolean);
   const toggle=id=>setSelected(p=>p.includes(id)?(p.length>2?p.filter(x=>x!==id):p):(p.length<4?[...p,id]:p));
+  React.useEffect(()=>{const h=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setSearchOpen(true)}};window.addEventListener('keydown',h);return()=>window.removeEventListener('keydown',h)},[]);
 
   return <div className="space-y-20">
     <section className="relative overflow-hidden rounded-[36px] border border-white/10 bg-[#07142B] p-7 sm:p-12 shadow-[0_30px_100px_rgba(0,0,0,.28)]">
