@@ -804,6 +804,36 @@ export default function App() {
   const [heroParallax, setHeroParallax] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
+    const revealTargets = document.querySelectorAll('section, .service-card-3d');
+    if (!('IntersectionObserver' in window)) {
+      revealTargets.forEach((el) => el.classList.add('nw-inview'));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('nw-inview');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    revealTargets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [currentView]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const updatePointer = (e) => {
+      root.style.setProperty('--nw-pointer-x', `${e.clientX}px`);
+      root.style.setProperty('--nw-pointer-y', `${e.clientY}px`);
+    };
+    window.addEventListener('pointermove', updatePointer, { passive: true });
+    return () => window.removeEventListener('pointermove', updatePointer);
+  }, []);
+
+  useEffect(() => {
     const handleScroll = () => {
       const scrollTop = window.scrollY;
       setIsScrolled(scrollTop > 40);
