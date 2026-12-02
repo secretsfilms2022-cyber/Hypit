@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Search, Sparkles, ArrowRight, Globe2, GraduationCap, BriefcaseBusiness, Plane, ShieldCheck, ChevronRight, X } from 'lucide-react';
+import { Search, Sparkles, ArrowRight, Globe2, GraduationCap, BriefcaseBusiness, Plane, ShieldCheck, ChevronRight, X, Play, Clock3, Volume2, Maximize2, ExternalLink } from 'lucide-react';
 
 export default function AdvancedExperience({ destinations=[], countryExperience={}, visaOptions={}, onOpenCountry, onContact }) {
   const [query,setQuery]=useState('');
@@ -13,6 +13,8 @@ export default function AdvancedExperience({ destinations=[], countryExperience=
   const [lab,setLab]=useState('Universities');
   const [budgetMode,setBudgetMode]=useState('Mid-range');
   const [days,setDays]=useState(7);
+  const [videoFilter,setVideoFilter]=useState('ALL');
+  const [activeVideo,setActiveVideo]=useState(null);
 
   const data=useMemo(()=>destinations.map(d=>({...d,experience:countryExperience[d.id],visas:visaOptions[d.id]?.visas||[]})),[destinations,countryExperience,visaOptions]);
   const results=useMemo(()=>{const q=query.trim().toLowerCase();return (q?data.filter(d=>[d.name,d.shortLabel,d.experience?.capital].filter(Boolean).join(' ').toLowerCase().includes(q)):data).slice(0,10)},[query,data]);
@@ -89,6 +91,21 @@ export default function AdvancedExperience({ destinations=[], countryExperience=
       </div>
     </section>
 
+    <section className="relative overflow-hidden rounded-[38px] border border-white/10 bg-[#030916] p-6 sm:p-10 shadow-[0_35px_120px_rgba(0,0,0,.3)]">
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_12%_10%,rgba(53,199,255,.12),transparent_30%),radial-gradient(circle_at_88%_80%,rgba(41,217,138,.11),transparent_30%)]"/>
+      <div className="relative">
+        <div className="flex flex-wrap items-end justify-between gap-6 mb-8">
+          <div>
+            <p className="text-[10px] tracking-[.3em] uppercase text-[#29D98A] font-bold">Northway Stories</p>
+            <h2 className="mt-2 text-3xl sm:text-5xl font-semibold tracking-tight">See the world. Understand the journey.</h2>
+            <p className="mt-3 max-w-3xl text-sm leading-7 text-white/50">A cinematic video layer for destination discovery, study-abroad research and travel inspiration.</p>
+          </div>
+          <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[.03] px-3 py-2 text-[10px] uppercase tracking-[.16em] text-white/35"><span className="w-2 h-2 rounded-full bg-[#29D98A] animate-pulse"/>Cinematic library</div>
+        </div>
+        <VideoShowcase data={VIDEO_LIBRARY} filter={videoFilter} setFilter={setVideoFilter} onPlay={setActiveVideo}/>
+      </div>
+    </section>
+
     <section className="rounded-[34px] border border-white/10 bg-gradient-to-br from-[#0A1633] to-[#07101F] p-6 sm:p-10">
       <div className="flex flex-wrap items-end justify-between gap-5 mb-7"><div><p className="text-[10px] tracking-[.28em] uppercase text-[#29D98A] font-bold">Immigration intelligence</p><h2 className="mt-2 text-3xl sm:text-4xl font-semibold">Visa options, without the guesswork.</h2></div><ShieldCheck className="w-8 h-8 text-[#29D98A]"/></div>
       <div className="flex flex-wrap gap-2 mb-6">{['All','Study','Work','Tourism','Business','Family','Residency','Transit'].map(x=><button key={x} onClick={()=>setVisaFilter(x)} className={visaFilter===x?'px-3 py-2 rounded-full bg-[#29D98A] text-[#04111f] text-xs font-bold':'px-3 py-2 rounded-full border border-white/10 text-white/45 text-xs'}>{x}</button>)}</div>
@@ -97,8 +114,65 @@ export default function AdvancedExperience({ destinations=[], countryExperience=
     </section>
 
     {searchOpen&&<div className="fixed inset-0 z-[100] bg-[#020713]/80 backdrop-blur-xl p-4 sm:p-8 flex items-start justify-center" onClick={()=>setSearchOpen(false)}><div className="w-full max-w-3xl mt-10 rounded-[30px] border border-white/10 bg-[#07142B] shadow-[0_40px_120px_rgba(0,0,0,.5)] overflow-hidden" onClick={e=>e.stopPropagation()}><div className="flex items-center gap-3 p-5 border-b border-white/10"><Search className="w-5 h-5 text-[#29D98A]"/><input autoFocus value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>e.key==='Escape'&&setSearchOpen(false)} placeholder="Search countries, destinations or cities..." className="flex-1 bg-transparent outline-none text-white placeholder:text-white/25"/><button onClick={()=>setSearchOpen(false)}><X className="w-5 h-5 text-white/45"/></button></div><div className="max-h-[65vh] overflow-y-auto p-3">{results.map(d=><button key={d.id} onClick={()=>{setSearchOpen(false);onOpenCountry?.(d.id)}} className="w-full flex items-center gap-4 p-4 rounded-2xl text-left hover:bg-white/[.05] transition"><span className="text-3xl">{d.experience?.flag||d.flag||'🌍'}</span><div className="flex-1"><p className="font-semibold">{d.name}</p><p className="text-xs text-white/40">{d.experience?.capital} • {d.experience?.continent}</p></div><ChevronRight className="w-4 h-4 text-white/20"/></button>)}</div></div></div>}
+  </div>{activeVideo&&<VideoLightbox video={activeVideo} onClose={()=>setActiveVideo(null)}/>}</div>;
+}
+
+const VIDEO_LIBRARY = [
+  {id:'london-uncovered',title:'London Uncovered',country:'United Kingdom',category:'DESTINATIONS',duration:'40:49',type:'youtube',videoId:'QiDzMBhFOm8',description:'A cinematic London documentary covering landmarks, history, culture and modern city life.',sourceLabel:'YouTube • ATW Travel Documentaries'},
+  {id:'dubai-city-of-gold',title:'Dubai: The City of Gold',country:'UAE',category:'DESTINATIONS',duration:'08:10',type:'youtube',videoId:'Laqi8tuVNW4',description:'A cinematic journey across Dubai’s dunes, skyline, coastline and night cityscape.',sourceLabel:'YouTube • Travelicious'},
+  {id:'canada-coming-soon',title:'Canada Journey',country:'Canada',category:'STUDY ABROAD',duration:'COMING SOON',type:'coming',description:'Dedicated Canada destination film slot — ready for Northway’s approved video when available.'},
+  {id:'australia-coming-soon',title:'Australia Journey',country:'Australia',category:'STUDY ABROAD',duration:'COMING SOON',type:'coming',description:'Dedicated Australia destination film slot — ready for Northway’s approved video when available.'},
+  {id:'germany-coming-soon',title:'Germany Journey',country:'Germany',category:'STUDY ABROAD',duration:'COMING SOON',type:'coming',description:'Dedicated Germany destination film slot — ready for Northway’s approved video when available.'},
+  {id:'ireland-coming-soon',title:'Ireland Journey',country:'Ireland',category:'STUDY ABROAD',duration:'COMING SOON',type:'coming',description:'Dedicated Ireland destination film slot — ready for Northway’s approved video when available.'},
+  {id:'new-zealand-coming-soon',title:'New Zealand Journey',country:'New Zealand',category:'STUDY ABROAD',duration:'COMING SOON',type:'coming',description:'Dedicated New Zealand destination film slot — ready for Northway’s approved video when available.'},
+  {id:'usa-coming-soon',title:'USA Journey',country:'United States',category:'STUDY ABROAD',duration:'COMING SOON',type:'coming',description:'Dedicated USA destination film slot — ready for Northway’s approved video when available.'},
+];
+
+function VideoShowcase({data,filter,setFilter,onPlay}) {
+  const filters=['ALL','DESTINATIONS','STUDY ABROAD','VISA','STUDENT LIFE','NORTHWAY STORIES'];
+  const list=filter==='ALL'?data:data.filter(v=>v.category===filter);
+  const featured=data[0];
+  return <div>
+    <div className="flex gap-2 overflow-x-auto pb-2 mb-6">{filters.map(x=><button key={x} onClick={()=>setFilter(x)} className={filter===x?'shrink-0 px-3.5 py-2 rounded-full bg-white text-[#06101F] text-[10px] font-bold tracking-[.14em]':'shrink-0 px-3.5 py-2 rounded-full border border-white/10 text-white/40 text-[10px] tracking-[.14em] hover:text-white'}>{x}</button>)}</div>
+    <div className="grid lg:grid-cols-[1.35fr_.65fr] gap-5 mb-6">
+      <VideoFeature video={featured} onPlay={onPlay}/>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-4">{list.slice(1,4).map(v=><VideoCard key={v.id} video={v} onPlay={onPlay}/>)}</div>
+    </div>
+    <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">{list.slice(4).map(v=><VideoCard key={v.id} video={v} onPlay={onPlay}/>)}</div>
+    <p className="mt-5 text-[10px] leading-5 text-white/30">External destination videos are embedded from their original publishers. Northway does not claim ownership of third-party footage. Replace the clearly marked “Coming soon” slots with Northway-owned or properly licensed videos before publication.</p>
   </div>;
 }
+
+function VideoFeature({video,onPlay}) {
+  const poster=video.type==='youtube'?`https://img.youtube.com/vi/${video.videoId}/maxresdefault.jpg`:null;
+  return <button onClick={()=>video.type==='coming'?null:onPlay(video)} className={`group relative w-full min-h-[360px] rounded-[28px] overflow-hidden border border-white/10 text-left ${video.type==='coming'?'cursor-default':''}`}>
+    {poster?<img src={poster} alt="" className="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-700"/>:<div className="absolute inset-0 bg-gradient-to-br from-[#0A1633] via-[#07101F] to-[#102B32]"/>}
+    <div className="absolute inset-0 bg-gradient-to-t from-[#020713] via-[#020713]/35 to-transparent"/>
+    <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8"><div className="flex items-center gap-2 text-[10px] uppercase tracking-[.2em] text-[#29D98A] font-bold"><span>{video.category}</span><span className="w-1 h-1 rounded-full bg-white/30"/><span>{video.country}</span></div><h3 className="mt-2 text-3xl sm:text-4xl font-semibold">{video.title}</h3><p className="mt-2 max-w-xl text-sm text-white/60">{video.description}</p><div className="mt-5 flex items-center gap-3"><span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white text-[#06101F] shadow-2xl">{video.type==='coming'?<Clock3 className="w-5 h-5"/>:<Play className="w-5 h-5 fill-current ml-0.5"/>}</span><span className="text-xs font-semibold">{video.type==='coming'?'Video coming soon':'Watch film'} <span className="text-white/35 ml-2">{video.duration}</span></span></div></div>
+  </button>;
+}
+
+function VideoCard({video,onPlay}) {
+  const poster=video.type==='youtube'?`https://img.youtube.com/vi/${video.videoId}/hqdefault.jpg`:null;
+  return <button onClick={()=>video.type==='coming'?null:onPlay(video)} className={`group relative text-left rounded-[24px] overflow-hidden border border-white/10 bg-white/[.03] min-h-[220px] ${video.type==='coming'?'cursor-default':''}`}>
+    {poster?<img src={poster} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-65 group-hover:scale-105 transition-transform duration-700"/>:<div className="absolute inset-0 bg-gradient-to-br from-[#0A1633] to-[#07101F]"/>}
+    <div className="absolute inset-0 bg-gradient-to-t from-[#020713] via-[#020713]/25 to-transparent"/>
+    <div className="relative h-full min-h-[220px] p-5 flex flex-col justify-end"><div className="text-[9px] uppercase tracking-[.18em] text-[#29D98A] font-bold">{video.category} • {video.country}</div><h3 className="mt-2 text-lg font-semibold">{video.title}</h3><p className="mt-1 text-xs leading-5 text-white/45">{video.duration==='COMING SOON'?'Ready for approved Northway footage':video.description}</p><div className="mt-4 flex items-center gap-2 text-xs text-white/60">{video.type==='coming'?<Clock3 className="w-4 h-4 text-[#D8B56A]"/>:<Play className="w-4 h-4 text-[#29D98A] fill-current"/>}{video.type==='coming'?'Coming soon':'Play video'}</div></div>
+  </button>;
+}
+
+function VideoLightbox({video,onClose}) {
+  React.useEffect(()=>{const h=e=>e.key==='Escape'&&onClose();document.addEventListener('keydown',h);const prev=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.removeEventListener('keydown',h);document.body.style.overflow=prev}},[onClose]);
+  const src=video.type==='youtube'?`https://www.youtube-nocookie.com/embed/${video.videoId}?autoplay=1&rel=0&modestbranding=1`:null;
+  return <div className="fixed inset-0 z-[120] bg-[#020713]/90 backdrop-blur-xl p-3 sm:p-8 flex items-center justify-center" onClick={onClose}>
+    <div className="w-full max-w-6xl rounded-[28px] overflow-hidden border border-white/10 bg-[#07142B] shadow-[0_50px_150px_rgba(0,0,0,.65)]" onClick={e=>e.stopPropagation()}>
+      <div className="flex items-center justify-between px-5 py-4 border-b border-white/10"><div><p className="text-[9px] uppercase tracking-[.2em] text-[#29D98A]">{video.category} • {video.country}</p><h3 className="font-semibold">{video.title}</h3></div><button onClick={onClose} aria-label="Close video" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/50 hover:text-white"><X className="w-5 h-5"/></button></div>
+      <div className="aspect-video bg-black">{src&&<iframe title={video.title} src={src} className="w-full h-full" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>}</div>
+      <div className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4"><div><p className="text-sm text-white/65">{video.description}</p><p className="mt-2 text-[10px] text-white/30">{video.sourceLabel}</p></div><a href={`https://www.youtube.com/watch?v=${video.videoId}`} target="_blank" rel="noopener noreferrer" className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/10 text-xs text-white/60 hover:text-white"><ExternalLink className="w-3.5 h-3.5"/>Open original</a></div>
+    </div>
+  </div>;
+}
+
 function Choice({title,value,options,onChange}) { return <div><h3 className="text-2xl font-semibold">{title}</h3><div className="mt-5 grid grid-cols-2 gap-3">{options.map(o=><button key={o} onClick={()=>onChange(o)} className={value===o?'rounded-2xl border border-[#29D98A]/40 bg-[#29D98A]/10 p-4 text-left text-sm text-[#29D98A]':'rounded-2xl border border-white/10 bg-white/[.02] p-4 text-left text-sm text-white/60 hover:text-white hover:bg-white/[.04]'}>{o}</button>)}</div></div>; }
 function JourneyStudio({data,onOpenCountry,onContact}) {
   const [mode,setMode]=useState('Study');
