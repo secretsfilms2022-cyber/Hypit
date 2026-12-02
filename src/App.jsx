@@ -364,9 +364,111 @@ const COUNTRY_EXPERIENCE = {
   }
 };
 
+
+/* ============================================================================
+   NORTHWAY VERIFIED VISA PATHWAYS — country-specific, source-linked
+   Key discovery pathways only; always verify current rules with the official authority.
+*/
+const VISA_OPTIONS = {
+  uk: {
+    officialSource: 'https://www.gov.uk/browse/visas-immigration',
+    note: 'UK immigration routes are purpose-specific. Always check the current GOV.UK route before applying.',
+    visas: [
+      { name:'Student visa', category:'Study', icon:'🎓', description:'For eligible further or higher education courses with a licensed student sponsor.', source:'https://www.gov.uk/student-visa' },
+      { name:'Child Student visa', category:'Study', icon:'🎒', description:'For eligible children studying at an independent school in the UK.', source:'https://www.gov.uk/child-student-visa' },
+      { name:'Short-term study visa', category:'Study', icon:'📚', description:'For eligible English-language study for a limited period.', source:'https://www.gov.uk/study-visit-visa' },
+      { name:'Standard Visitor', category:'Tourism', icon:'✈️', description:'For tourism, visiting family or friends, eligible business activities and permitted short study.', source:'https://www.gov.uk/standard-visitor' },
+      { name:'Skilled Worker visa', category:'Work', icon:'💼', description:'For eligible jobs with an approved UK employer and the required sponsorship and eligibility.', source:'https://www.gov.uk/skilled-worker-visa' },
+      { name:'Health and Care Worker visa', category:'Work', icon:'🩺', description:'A work route for eligible health and social care professionals and qualifying roles.', source:'https://www.gov.uk/health-care-worker-visa' },
+      { name:'Graduate visa', category:'Work', icon:'🎓', description:'For eligible graduates who have successfully completed an eligible UK course.', source:'https://www.gov.uk/graduate-visa' },
+      { name:'Global Talent visa', category:'Work', icon:'⭐', description:'For eligible leaders or potential leaders in academia/research, arts and culture, or digital technology.', source:'https://www.gov.uk/global-talent' },
+      { name:'Family visa', category:'Family', icon:'👨‍👩‍👧', description:'For eligible people who want to live with a qualifying family member in the UK for more than 6 months.', source:'https://www.gov.uk/uk-family-visa' },
+      { name:'UK Ancestry visa', category:'Work', icon:'🌳', description:'A route for eligible Commonwealth and certain other applicants with qualifying UK ancestry.', source:'https://www.gov.uk/ancestry-visa' }
+    ]
+  },
+  canada: {
+    officialSource: 'https://www.canada.ca/en/immigration-refugees-citizenship/services.html',
+    note: 'Canada distinguishes permits from entry documents; a study or work permit is not itself a visa for entry in every case.',
+    visas: [
+      { name:'Study permit', category:'Study', icon:'🎓', description:'For eligible international students studying in Canada; approval may also result in the required visitor visa or eTA depending on the passport.', source:'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada.html' },
+      { name:'Visitor visa (TRV)', category:'Tourism', icon:'✈️', description:'A temporary resident visa used by many travellers to visit Canada; eligibility depends on nationality and travel circumstances.', source:'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/visitor-visa.html' },
+      { name:'eTA', category:'Tourism', icon:'🛫', description:'Electronic travel authorization for eligible visa-exempt travellers flying to Canada.', source:'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html' },
+      { name:'Transit visa', category:'Transit', icon:'🚉', description:'For eligible travellers who need a visa to transit through a Canadian airport.', source:'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit-visa.html' },
+      { name:'Super Visa', category:'Family', icon:'👪', description:'For eligible parents and grandparents of Canadian citizens or permanent residents.', source:'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/super-visa.html' },
+      { name:'Work permit', category:'Work', icon:'💼', description:'Temporary work authorization, including employer-specific and open work permit pathways where eligible.', source:'https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada.html' },
+      { name:'Post-Graduation Work Permit', category:'Work', icon:'🚀', description:'A work-permit pathway for eligible graduates of eligible Canadian programs.', source:'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work-after-graduation.html' },
+      { name:'Express Entry', category:'Residency', icon:'🏠', description:'A system used to manage applications for certain economic permanent-residence programs.', source:'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html' },
+      { name:'Provincial Nominee Program', category:'Residency', icon:'📍', description:'Provincial and territorial nomination pathways for eligible permanent-residence applicants.', source:'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/provincial-nominees.html' },
+      { name:'Family sponsorship', category:'Family', icon:'🤝', description:'Permanent-residence pathways for eligible family members sponsored by Canadian citizens or permanent residents.', source:'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/family-sponsorship.html' }
+    ]
+  },
+  australia: {
+    officialSource: 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing',
+    note: 'Australia uses visa subclasses and streams. Eligibility and conditions vary by passport, purpose and circumstances.',
+    visas: [
+      { name:'Student visa (subclass 500)', category:'Study', icon:'🎓', description:'For eligible courses of study in Australia, subject to current student-visa requirements.', source:'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500' },
+      { name:'Visitor (subclass 600)', category:'Tourism', icon:'✈️', description:'For eligible tourism, family visits and certain other visitor purposes.', source:'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600' },
+      { name:'Electronic Travel Authority (subclass 601)', category:'Tourism', icon:'🛫', description:'An electronic visitor authorization available to eligible passport holders.', source:'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601' },
+      { name:'eVisitor (subclass 651)', category:'Tourism', icon:'🌏', description:'An electronic visitor visa for eligible passport holders.', source:'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/evisitor-651' },
+      { name:'Transit visa (subclass 771)', category:'Transit', icon:'🚉', description:'For eligible travellers transiting through Australia.', source:'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/transit-771' },
+      { name:'Skills in Demand visa (subclass 482)', category:'Work', icon:'💼', description:'A temporary sponsored work visa for suitably skilled workers nominated by an approved sponsor.', source:'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482' },
+      { name:'Employer Nomination Scheme (subclass 186)', category:'Residency', icon:'🏠', description:'A permanent work visa for eligible skilled workers nominated by an Australian employer.', source:'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/employer-nomination-scheme-186' },
+      { name:'Training visa (subclass 407)', category:'Work', icon:'📚', description:'For eligible workplace-based occupational training and professional development.', source:'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/training-407' },
+      { name:'Student Guardian visa (subclass 590)', category:'Family', icon:'👨‍👩‍👧', description:'For eligible guardians accompanying certain student visa holders.', source:'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-guardian-590' },
+      { name:'Skilled Employer Sponsored Regional (subclass 494)', category:'Work', icon:'📍', description:'A regional employer-sponsored pathway for eligible skilled workers.', source:'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-employer-sponsored-regional-494' }
+    ]
+  },
+  usa: {
+    officialSource: 'https://travel.state.gov/content/travel/en/us-visas.html',
+    note: 'U.S. visa classification depends on the purpose of travel and the applicant’s circumstances. Visa issuance does not itself guarantee admission.',
+    visas: [
+      { name:'F-1 Academic Student', category:'Study', icon:'🎓', description:'For academic study at a university, college, school or other qualifying academic institution.', source:'https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html' },
+      { name:'M-1 Vocational Student', category:'Study', icon:'🛠️', description:'For qualifying vocational or other recognized nonacademic study.', source:'https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html' },
+      { name:'J-1 Exchange Visitor', category:'Study', icon:'🌐', description:'For approved exchange visitor programs including students, scholars, interns and other categories.', source:'https://travel.state.gov/content/travel/en/us-visas/study/exchange.html' },
+      { name:'B-1 Business Visitor', category:'Business', icon:'💼', description:'For qualifying temporary business activities.', source:'https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html' },
+      { name:'B-2 / B1-B2 Visitor', category:'Tourism', icon:'✈️', description:'For tourism, visiting family or friends and other qualifying temporary visitor purposes.', source:'https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html' },
+      { name:'H visas — Temporary Workers', category:'Work', icon:'👷', description:'A family of temporary employment visa categories, subject to the requirements of the specific classification.', source:'https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html' },
+      { name:'L — Intracompany Transferee', category:'Work', icon:'🏢', description:'For qualifying intracompany transferees.', source:'https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html' },
+      { name:'O — Extraordinary Ability', category:'Work', icon:'⭐', description:'For qualifying individuals with extraordinary ability in specified fields.', source:'https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html' },
+      { name:'E — Treaty Trader / Investor', category:'Business', icon:'📈', description:'For qualifying treaty traders, treaty investors and certain specialty occupations where applicable.', source:'https://travel.state.gov/content/travel/en/us-visas/employment/treaty-trader-investor-visa.html' },
+      { name:'Immigrant visas / permanent residence', category:'Residency', icon:'🏠', description:'Immigrant visa categories support permanent immigration where an applicant qualifies under U.S. immigration law.', source:'https://travel.state.gov/content/travel/en/us-visas/immigrate.html' }
+    ]
+  },
+  europe: {
+    officialSource: 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas_en',
+    note: 'Europe is not one immigration system. Short-stay Schengen rules are shared in the Schengen area, while stays over 90 days and many study/work/residence routes are handled by national authorities.',
+    visas: [
+      { name:'Schengen short-stay visa', category:'Tourism', icon:'✈️', description:'Common short-stay visa framework for eligible non-EU nationals visiting the Schengen area for up to 90 days in a 180-day period.', source:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas_en' },
+      { name:'Airport transit visa', category:'Transit', icon:'🛫', description:'Required for certain nationalities and airport-transit circumstances under Schengen rules.', source:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas_en' },
+      { name:'National long-stay visa', category:'Residency', icon:'🏠', description:'For stays exceeding 90 days, with the exact route determined by the individual European country.', source:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas_en' },
+      { name:'Study / student residence route', category:'Study', icon:'🎓', description:'Study immigration routes are generally administered by the destination country’s national authorities.', source:'https://europa.eu/youreurope/citizens/education/study-abroad/index_en.htm' },
+      { name:'Work / employment residence route', category:'Work', icon:'💼', description:'Work and employment permits are generally country-specific and must be checked with the relevant national authority.', source:'https://europa.eu/youreurope/citizens/work/index_en.htm' },
+      { name:'Family reunification route', category:'Family', icon:'👨‍👩‍👧', description:'Family residence rules vary by destination country and personal circumstances.', source:'https://europa.eu/youreurope/citizens/residence/family-residence-rights/index_en.htm' }
+    ]
+  },
+  'new-zealand': {
+    officialSource: 'https://www.immigration.govt.nz/visas/',
+    note: 'New Zealand visa names and eligibility depend on purpose, passport, job, study and family circumstances.',
+    visas: [
+      { name:'Visitor Visa', category:'Tourism', icon:'✈️', description:'For eligible visitors travelling for holidays, family visits and other qualifying visitor purposes.', source:'https://www.immigration.govt.nz/visas/visitor-visa/' },
+      { name:'NZeTA', category:'Tourism', icon:'🛫', description:'Electronic travel authority available to eligible travellers and certain transit passengers.', source:'https://www.immigration.govt.nz/visas/nzeta/' },
+      { name:'Business Visitor Visa', category:'Business', icon:'💼', description:'For eligible short business visits to New Zealand.', source:'https://www.immigration.govt.nz/visas/business-visitor-visa/' },
+      { name:'Fee Paying Student Visa', category:'Study', icon:'🎓', description:'For eligible full-time study with an approved education provider.', source:'https://www.immigration.govt.nz/visas/fee-paying-student-visa/' },
+      { name:'Pathway Student Visa', category:'Study', icon:'📚', description:'Allows eligible students to study up to three consecutive courses under an approved pathway.', source:'https://www.immigration.govt.nz/visas/pathway-student-visa/' },
+      { name:'Post Study Work Visa', category:'Work', icon:'🚀', description:'For eligible graduates who want to work in New Zealand after completing qualifying study.', source:'https://www.immigration.govt.nz/visas/post-study-work-visa/' },
+      { name:'Accredited Employer Work Visa', category:'Work', icon:'💼', description:'For eligible applicants with a full-time job offer from an accredited New Zealand employer.', source:'https://www.immigration.govt.nz/visas/accredited-employer-work-visa/' },
+      { name:'Skilled Migrant Category Resident Visa', category:'Residency', icon:'🏠', description:'A skilled residence pathway for eligible applicants meeting the current requirements.', source:'https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/' },
+      { name:'Straight to Residence Visa', category:'Residency', icon:'⭐', description:'A residence pathway for eligible workers in qualifying roles on the Green List.', source:'https://www.immigration.govt.nz/visas/straight-to-residence-visa/' },
+      { name:'Partner of a Worker Work Visa', category:'Family', icon:'👨‍👩‍👧', description:'Allows eligible partners of qualifying work-visa holders to work in New Zealand.', source:'https://www.immigration.govt.nz/visas/partner-of-a-worker-work-visa/' }
+    ]
+  }
+};
+
 const CountryExperience = ({ dest }) => {
   const data = COUNTRY_EXPERIENCE[dest.id];
   const [lightbox, setLightbox] = useState(null);
+  const [visaFilter, setVisaFilter] = useState('All');
+  const visaData = VISA_OPTIONS[dest.id];
   if (!data) return null;
 
   return (
@@ -383,6 +485,54 @@ const CountryExperience = ({ dest }) => {
           <div className="lg:col-span-5"><div className="grid grid-cols-2 gap-3">{[['Population',data.population],['Time zone',data.timezone],['Area',data.area],['Dial code',data.dial]].map(([label,value])=><div key={label} className="rounded-xl bg-[#09132B]/80 border border-[#26B868]/20 p-5 hover:border-[#26B868]/60 transition-colors"><p className="text-[9px] uppercase tracking-[0.18em] text-white/50 mb-2">{label}</p><p className="text-sm font-semibold text-[#26B868]">{value}</p></div>)}</div></div>
         </div>
       </section>
+
+
+      {visaData && (
+        <section id="country-visas" className="relative overflow-hidden rounded-[30px] border border-white/10 bg-white/[0.025] p-6 sm:p-8 lg:p-10">
+          <div className="absolute -right-28 -top-28 w-80 h-80 rounded-full bg-[#2563EB]/10 blur-3xl pointer-events-none" />
+          <div className="absolute -left-20 bottom-0 w-64 h-64 rounded-full bg-[#29D98A]/10 blur-3xl pointer-events-none" />
+          <div className="relative z-10">
+            <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 mb-8">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.3em] text-[#29D98A] font-bold">Country-specific immigration pathways</p>
+                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-white mt-2">🛂 VISA OPTIONS FOR {dest.name.toUpperCase()}</h2>
+                <p className="text-sm text-white/60 max-w-2xl mt-3">Explore key study, work, visitor, family, business, transit and residence pathways relevant to this destination. This is an orientation layer—not legal advice.</p>
+              </div>
+              <a href={visaData.officialSource} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-white/15 bg-white/[0.04] text-xs text-white/75 hover:text-white hover:border-[#29D98A]/50 transition-colors shrink-0">
+                Official immigration source <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+            <div className="flex flex-wrap gap-2 mb-7">
+              {['All','Study','Work','Tourism','Family','Business','Residency','Transit'].map((filter) => (
+                <button key={filter} onClick={() => setVisaFilter(filter)} className={visaFilter===filter ? 'px-4 py-2 rounded-full text-[10px] uppercase tracking-[0.16em] font-semibold border bg-gradient-to-r from-[#16A765] to-[#29D98A] text-[#04111f] border-transparent shadow-[0_10px_30px_rgba(41,217,138,.18)]' : 'px-4 py-2 rounded-full text-[10px] uppercase tracking-[0.16em] font-semibold border border-white/10 bg-white/[0.035] text-white/65 hover:text-white hover:border-[#35C7FF]/35'}
+                >
+                  {filter}
+                </button>
+              ))}
+            </div>
+            <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+              {visaData.visas.filter((visa) => visaFilter === 'All' || visa.category === visaFilter).map((visa) => (
+                <article key={visa.name} className="group relative overflow-hidden rounded-[24px] border border-white/10 bg-gradient-to-br from-white/[0.07] to-white/[0.018] p-5 min-h-[220px] hover:-translate-y-1.5 hover:border-[#29D98A]/35 transition-all duration-500">
+                  <div className="absolute -right-10 -top-10 w-28 h-28 rounded-full bg-[#35C7FF]/[0.06] group-hover:bg-[#29D98A]/[0.10] transition-colors" />
+                  <div className="flex items-start justify-between gap-4 relative">
+                    <div className="w-11 h-11 rounded-2xl border border-white/10 bg-black/20 flex items-center justify-center text-xl shadow-inner">{visa.icon}</div>
+                    <span className="px-2.5 py-1 rounded-full text-[9px] uppercase tracking-[0.16em] text-[#29D98A] bg-[#29D98A]/[0.08] border border-[#29D98A]/20">{visa.category}</span>
+                  </div>
+                  <h3 className="font-serif text-xl text-white mt-5">{visa.name}</h3>
+                  <p className="text-xs leading-relaxed text-white/58 mt-2">{visa.description}</p>
+                  <a href={visa.source} target="_blank" rel="noopener noreferrer" className="absolute left-5 bottom-5 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] font-semibold text-[#35C7FF] hover:text-[#29D98A] transition-colors">
+                    Verify official route <ExternalLink className="w-3 h-3" />
+                  </a>
+                </article>
+              ))}
+            </div>
+            <div className="mt-7 rounded-2xl border border-[#D8B56A]/20 bg-[#D8B56A]/[0.045] p-4 flex gap-3 items-start">
+              <AlertCircle className="w-4 h-4 text-[#D8B56A] mt-0.5 shrink-0" />
+              <p className="text-[11px] leading-relaxed text-white/60">{visaData.note} Visa requirements, fees, processing times and eligibility criteria may change. Always verify current requirements with the relevant official government authority before applying. Northway provides guidance and documentation support; final decisions are made by the relevant government authority.</p>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7"><div><p className="text-[10px] uppercase tracking-[0.28em] text-[#26B868] font-bold">10 Cinematic Views</p><h2 className="font-serif text-3xl sm:text-4xl text-white">SEE {dest.name.toUpperCase()} BEFORE YOU GO</h2></div><p className="text-xs text-white/55 max-w-md">Curated visual references for landmarks, landscapes, architecture and travel atmosphere.</p></div>
@@ -944,6 +1094,7 @@ export default function App() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [activeLegalModal, setActiveLegalModal] = useState(null);
   const [founderPhoto, setFounderPhoto] = useState(null);
   const [preselectedService, setPreselectedService] = useState('');
@@ -2500,112 +2651,88 @@ export default function App() {
       />
 
       {/* Sticky Corporate Navigation Header */}
-      <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
-          isScrolled || currentView !== 'home'
-            ? 'bg-[#09132B]/95 backdrop-blur-md border-b border-[#26B868]/30 py-3 shadow-lg'
-            : 'bg-transparent py-4'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
-          <button onClick={() => navigateTo('home')} aria-label="Northway Home">
-            <NorthwayLogo variant="dark" />
+      
+      {/* Premium Global Side Navigation */}
+      <aside className={sidebarCollapsed ? 'hidden lg:flex fixed inset-y-0 left-0 z-50 flex-col w-[82px]' : 'hidden lg:flex fixed inset-y-0 left-0 z-50 flex-col w-[286px]'} style={{background:'linear-gradient(180deg,rgba(5,11,29,.96),rgba(8,19,43,.88))',backdropFilter:'blur(24px)',borderRight:'1px solid rgba(255,255,255,.10)',boxShadow:'20px 0 80px rgba(0,0,0,.28)',transition:'width .5s cubic-bezier(.16,1,.3,1)',overflow:'hidden'}}>
+        <div className="absolute inset-0 pointer-events-none opacity-30 bg-[radial-gradient(circle_at_20%_12%,rgba(53,199,255,.12),transparent_28%),radial-gradient(circle_at_80%_60%,rgba(41,217,138,.10),transparent_30%)]" />
+        <div className="relative z-10 flex items-center justify-between p-5 border-b border-white/10 min-h-[92px]">
+          <button onClick={() => navigateTo('home')} aria-label="Northway Home" className="shrink-0"><NorthwayLogo variant={sidebarCollapsed ? 'compact' : 'dark'} /></button>
+          <button onClick={() => setSidebarCollapsed(v => !v)} className="w-9 h-9 rounded-xl border border-white/10 bg-white/[0.04] text-white/65 hover:text-[#29D98A] hover:border-[#29D98A]/40 transition-all flex items-center justify-center" aria-label={sidebarCollapsed ? 'Expand navigation' : 'Collapse navigation'}>
+            {sidebarCollapsed ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
           </button>
-
-          <nav className="hidden xl:flex items-center gap-7">
+        </div>
+        <div className="relative z-10 flex-1 overflow-y-auto px-3 py-4">
+          <p className={sidebarCollapsed ? 'opacity-0 h-0 overflow-hidden' : 'px-3 mb-2 text-[9px] uppercase tracking-[0.25em] text-white/35'}>Navigate</p>
+          <nav className="space-y-1">
             {NAV_ITEMS.map((item) => {
-              const isActive =
-                currentView === item.id ||
-                (item.id === 'destinations' && currentView === 'destination-detail');
+              const isActive = currentView === item.id || (item.id === 'destinations' && currentView === 'destination-detail');
+              const Icon = {home:Compass,about:BookOpen,services:Layers,destinations:Globe,process:FileText,founder:Users,contact:Phone}[item.id] || Compass;
               return (
-                <button
-                  key={item.id}
-                  onClick={() => navigateTo(item.id)}
-                  className={`relative text-[13px] font-medium tracking-wide transition-colors py-1 ${
-                    isActive ? 'text-[#26B868]' : 'text-[#E5ECF6]/90 hover:text-[#26B868]'
-                  }`}
-                >
-                  {item.label}
-                  <span
-                    className={`absolute bottom-0 left-0 h-[2px] bg-[#26B868] transition-all duration-300 ${
-                      isActive ? 'w-full' : 'w-0'
-                    }`}
-                  />
+                <button key={item.id} onClick={() => navigateTo(item.id)} title={sidebarCollapsed ? item.label : undefined} className={isActive ? 'group relative w-full flex items-center gap-3 rounded-2xl px-3 py-3 text-left bg-gradient-to-r from-[#16A765]/20 to-[#2563EB]/10 text-white border border-[#29D98A]/20 shadow-[0_10px_35px_rgba(41,217,138,.08)]' : 'group relative w-full flex items-center gap-3 rounded-2xl px-3 py-3 text-left text-white/60 hover:text-white hover:bg-white/[0.045] border border-transparent'}>
+                  <span className={isActive ? 'w-9 h-9 shrink-0 rounded-xl flex items-center justify-center border border-[#29D98A]/35 bg-[#29D98A]/10 text-[#29D98A]' : 'w-9 h-9 shrink-0 rounded-xl flex items-center justify-center border border-white/10 bg-white/[0.025] text-white/55 group-hover:text-[#35C7FF]'}><Icon className="w-4 h-4" /></span>
+                  <span className={sidebarCollapsed ? 'hidden' : 'text-[12px] font-semibold tracking-wide whitespace-nowrap'}>{item.label}</span>
+                  {isActive && <span className="absolute right-2 w-1.5 h-8 rounded-full bg-gradient-to-b from-[#35C7FF] to-[#29D98A] shadow-[0_0_14px_rgba(41,217,138,.6)]" />}
                 </button>
               );
             })}
           </nav>
-
-          <div className="flex items-center gap-4">
-            <button
-              onClick={() => navigateTo('contact')}
-              className="hidden sm:inline-flex items-center px-5 py-2.5 bg-[#169C53] hover:bg-[#26B868] text-white text-[11px] font-semibold tracking-[0.2em] uppercase rounded-sm transition-all duration-300 shadow-md"
-            >
-              Book a Consultation
-            </button>
-            <button
-              onClick={() => setMobileMenuOpen(true)}
-              className="xl:hidden p-2.5 text-white border border-[#26B868]/45 rounded-sm hover:border-[#26B868]"
-              aria-label="Open navigation menu"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
+          <div className="my-5 border-t border-white/10" />
+          <p className={sidebarCollapsed ? 'hidden' : 'px-3 mb-2 text-[9px] uppercase tracking-[0.25em] text-[#29D98A] font-bold'}>🌍 Explore Destinations</p>
+          <div className="space-y-1">
+            {DESTINATIONS.map((dest) => (
+              <button key={dest.id} onClick={() => openDestination(dest.id)} title={sidebarCollapsed ? dest.name : undefined} className={selectedDestId===dest.id && currentView==='destination-detail' ? 'group relative w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-white bg-white/[0.06]' : 'group relative w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-white/55 hover:text-white hover:bg-white/[0.04]'}>
+                <span className="w-8 h-8 shrink-0 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center text-base">{COUNTRY_EXPERIENCE[dest.id]?.flag || '🌍'}</span>
+                {!sidebarCollapsed && <span className="text-[11px] whitespace-nowrap">{dest.name}<span className="block text-[9px] text-white/30 mt-0.5">Study • Work • Visit</span></span>}
+              </button>
+            ))}
           </div>
         </div>
-      </header>
-
-      {/* Fullscreen Animated Mobile Navigation Drawer */}
-      <div
-        className={`fixed inset-0 z-50 bg-[#09132B] transition-all duration-400 flex flex-col justify-between p-6 sm:p-10 ${
-          mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-        }`}
-      >
-        <div className="flex items-center justify-between border-b border-[#26B868]/25 pb-5">
-          <NorthwayLogo variant="compact" />
-          <button
-            onClick={() => setMobileMenuOpen(false)}
-            className="p-2.5 text-[#26B868] border border-[#26B868]/45 rounded-sm"
-            aria-label="Close navigation menu"
-          >
-            <X className="w-6 h-6" />
+        <div className="relative z-10 p-4 border-t border-white/10">
+          <button onClick={() => navigateTo('contact')} title={sidebarCollapsed ? 'Book a Consultation' : undefined} className={sidebarCollapsed ? 'w-full h-12 flex items-center justify-center rounded-2xl bg-gradient-to-r from-[#0F7D48] via-[#16A765] to-[#29D98A] text-[#03131d] font-bold shadow-[0_14px_40px_rgba(22,167,101,.22)]' : 'w-full py-3.5 flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#0F7D48] via-[#16A765] to-[#29D98A] text-[#03131d] font-bold text-[10px] uppercase tracking-[0.16em] shadow-[0_14px_40px_rgba(22,167,101,.22)]'}>
+            <Handshake className="w-4 h-4" />{!sidebarCollapsed && <span>Book Consultation</span>}
           </button>
         </div>
+      </aside>
 
-        <nav className="flex flex-col gap-4 my-auto py-8">
-          {[...NAV_ITEMS, { id: 'partnerships', label: 'Institutional Partnerships' }].map((item) => (
-            <button
-              key={item.id}
-              onClick={() => navigateTo(item.id)}
-              className={`font-serif text-2xl sm:text-3xl text-left py-1.5 transition-colors ${
-                currentView === item.id ? 'text-[#26B868]' : 'text-white hover:text-[#26B868]'
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </nav>
-
-        <div className="pt-6 border-t border-[#26B868]/25 space-y-4">
-          <button
-            onClick={() => navigateTo('contact')}
-            className="w-full py-4 bg-gradient-to-r from-[#169C53] to-[#26B868] text-white font-semibold text-xs tracking-[0.2em] uppercase rounded-sm"
-          >
-            Book a Consultation
-          </button>
-          <div className="flex items-center justify-between text-xs text-[#E5ECF6]/75">
-            <a href={BRAND.phoneHref} className="hover:text-[#26B868]">{BRAND.phoneDisplay}</a>
-            <a href={BRAND.whatsappHref} target="_blank" rel="noopener noreferrer" className="text-[#26B868]">
-              WhatsApp Us
-            </a>
+      {/* Minimal desktop utility bar */}
+      <div className="fixed top-0 left-0 right-0 z-40 pointer-events-none">
+        <div className={sidebarCollapsed ? 'lg:ml-[82px] transition-[margin] duration-500' : 'lg:ml-[286px] transition-[margin] duration-500'}>
+          <div className="mx-4 mt-3 flex items-center justify-between gap-3 px-3 py-2 rounded-2xl border border-white/10 bg-[#050B1D]/45 backdrop-blur-xl pointer-events-auto shadow-[0_10px_35px_rgba(0,0,0,.14)]">
+            <div className="hidden sm:flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-white/45">
+              <Globe className="w-3.5 h-3.5 text-[#29D98A]" /> NORTHWAY / {currentView === 'destination-detail' ? (DESTINATIONS.find(d=>d.id===selectedDestId)?.name || 'Destination') : (NAV_ITEMS.find(n=>n.id===currentView)?.label || 'Home')}
+            </div>
+            <div className="ml-auto flex items-center gap-2">
+              <a href={BRAND.whatsappHref} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] uppercase tracking-[0.12em] text-[#29D98A] border border-[#29D98A]/20 bg-[#29D98A]/[0.05]">WhatsApp</a>
+              <button onClick={() => navigateTo('contact')} className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#16A765] to-[#29D98A] text-[#04111f] text-[10px] font-bold uppercase tracking-[0.12em]">Book Consultation</button>
+            </div>
           </div>
         </div>
       </div>
 
+      {/* Mobile premium navigation drawer */}
+      <button onClick={() => setMobileMenuOpen(true)} className="lg:hidden fixed top-4 left-4 z-50 w-11 h-11 rounded-2xl border border-white/15 bg-[#050B1D]/75 backdrop-blur-xl text-white flex items-center justify-center shadow-2xl" aria-label="Open navigation menu"><Menu className="w-5 h-5" /></button>
+      <div className={mobileMenuOpen ? 'lg:hidden fixed inset-0 z-[60] bg-[#050B1D]/75 backdrop-blur-sm opacity-100' : 'lg:hidden fixed inset-0 z-[60] bg-[#050B1D]/75 backdrop-blur-sm opacity-0 pointer-events-none'}>
+        <aside className={mobileMenuOpen ? 'absolute left-0 top-0 bottom-0 w-[88vw] max-w-[340px] p-5 bg-[#050B1D] border-r border-white/10 shadow-[30px_0_90px_rgba(0,0,0,.45)] translate-x-0 transition-transform duration-500' : 'absolute left-0 top-0 bottom-0 w-[88vw] max-w-[340px] p-5 bg-[#050B1D] border-r border-white/10 shadow-[30px_0_90px_rgba(0,0,0,.45)] -translate-x-full transition-transform duration-500'}>
+          <div className="flex items-center justify-between pb-5 border-b border-white/10"><NorthwayLogo variant="compact" /><button onClick={() => setMobileMenuOpen(false)} className="w-10 h-10 rounded-xl border border-white/10 text-white/70 flex items-center justify-center"><X className="w-5 h-5" /></button></div>
+          <div className="overflow-y-auto h-[calc(100%-78px)] py-6">
+            <nav className="space-y-1">
+              {NAV_ITEMS.map((item) => <button key={item.id} onClick={() => navigateTo(item.id)} className="w-full flex items-center gap-3 px-3 py-3.5 rounded-2xl text-white/75 hover:bg-white/[0.05] hover:text-white text-left"><Globe className="w-4 h-4 text-[#29D98A]" /><span>{item.label}</span></button>)}
+            </nav>
+            <div className="my-5 border-t border-white/10" />
+            <p className="text-[10px] uppercase tracking-[0.22em] text-[#29D98A] font-bold px-3 mb-3">Explore destinations</p>
+            <div className="space-y-1">
+              {DESTINATIONS.map((dest) => <button key={dest.id} onClick={() => openDestination(dest.id)} className="w-full flex items-center gap-3 px-3 py-3 rounded-2xl text-white/75 hover:bg-white/[0.05] text-left"><span className="text-lg">{COUNTRY_EXPERIENCE[dest.id]?.flag || '🌍'}</span><span>{dest.name}</span></button>)}
+            </div>
+            <button onClick={() => navigateTo('contact')} className="w-full mt-6 py-4 rounded-2xl bg-gradient-to-r from-[#16A765] to-[#29D98A] text-[#04111f] font-bold uppercase tracking-[0.15em] text-xs">Book a Consultation</button>
+          </div>
+        </aside>
+      </div>
+
       {/* Main Content */}
-      <main>{renderMainContent()}</main>
+      <main className={sidebarCollapsed ? "transition-[margin] duration-500 ease-[cubic-bezier(.16,1,.3,1)] lg:ml-[82px]" : "transition-[margin] duration-500 ease-[cubic-bezier(.16,1,.3,1)] lg:ml-[286px]"}>{renderMainContent()}</main>
 
       {/* 5-Column Deep Navy Footer */}
-      <footer className="bg-[#09132B] border-t border-[#26B868]/30 text-[#E5ECF6]/80 pt-16 pb-10">
+      <footer className={sidebarCollapsed ? "lg:ml-[82px] transition-[margin] duration-500 bg-[#09132B] border-t border-[#26B868]/30 text-[#E5ECF6]/80 pt-16 pb-10" : "lg:ml-[286px] transition-[margin] duration-500 bg-[#09132B] border-t border-[#26B868]/30 text-[#E5ECF6]/80 pt-16 pb-10"} border-t border-[#26B868]/30 text-[#E5ECF6]/80 pt-16 pb-10">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 pb-14 border-b border-white/10">
             <div className="lg:col-span-1 space-y-4">
