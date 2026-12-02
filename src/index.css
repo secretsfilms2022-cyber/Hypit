@@ -141,3 +141,11 @@ a:not([class]){
   }
   section.nw-reveal{opacity:1;transform:none;filter:none;}
 }
+
+/* ==========================================================================
+   COUNTRY DISCOVERY EXPERIENCE
+   ========================================================================== */
+.country-guide-glow{box-shadow:0 0 0 1px rgba(38,184,104,.08),0 24px 80px rgba(0,0,0,.32);}
+@keyframes nw-country-pan{from{background-position:0% 50%}to{background-position:100% 50%}}
+.country-guide-pan{animation:nw-country-pan 12s ease-in-out infinite alternate;}
+@media (prefers-reduced-motion:reduce){.country-guide-pan{animation:none!important;}}
