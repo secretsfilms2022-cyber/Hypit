@@ -20,7 +20,6 @@ import {
   Users,
   BookOpen,
   Sparkles,
-  Upload,
   Clock,
   FileText,
   Plane,
@@ -1097,7 +1096,7 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [activeLegalModal, setActiveLegalModal] = useState(null);
-  const [founderPhoto, setFounderPhoto] = useState(null);
+  const founderPhoto = '/founder-suraj-katira.webp';
   const [preselectedService, setPreselectedService] = useState('');
   const [preselectedDestination, setPreselectedDestination] = useState('');
 
@@ -1183,14 +1182,6 @@ export default function App() {
       navigateTo('contact', { service: quickService, destinationName: destObj.name });
     }
   };
-
-  const handleFounderPhotoUpload = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      if (event.target?.result) setFounderPhoto(event.target.result);
-    };
     reader.readAsDataURL(file);
   };
 
@@ -1722,42 +1713,7 @@ export default function App() {
               <div className="absolute bottom-0 right-0 w-20 h-20 border-b-2 border-r-2 border-[#26B868]" />
 
               <div className="relative aspect-[4/5] bg-gradient-to-b from-[#11224D] to-[#09132B] border border-[#26B868]/40 rounded-sm overflow-hidden flex flex-col items-center justify-center p-8 text-center shadow-2xl">
-                {founderPhoto ? (
-                  <img
-                    src={founderPhoto}
-                    alt="Mr. Suraj Katira — Founder & Director, Northway Educational Consultancy"
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
-                ) : (
-                  <>
-                    <div className="absolute inset-0 flex items-center justify-center opacity-15 pointer-events-none">
-                      <div className="w-64 h-64 rounded-full border border-[#26B868] flex items-center justify-center">
-                        <div className="w-48 h-48 rounded-full border border-dashed border-[#26B868]" />
-                      </div>
-                    </div>
-                    <div className="relative z-10 w-28 h-28 rounded-full border-2 border-[#26B868] bg-[#09132B]/90 flex items-center justify-center mb-6 shadow-[0_0_40px_rgba(38,184,104,0.22)]">
-                      <span className="font-serif text-4xl tracking-widest text-[#26B868]">SK</span>
-                    </div>
-                    <p className="relative z-10 text-xs tracking-[0.28em] uppercase text-[#26B868] mb-2">
-                      Official Portrait
-                    </p>
-                    <p className="relative z-10 font-serif text-2xl text-white mb-1">{BRAND.founderName}</p>
-                    <p className="relative z-10 text-xs tracking-[0.2em] uppercase text-[#E5ECF6]/65">
-                      {BRAND.founderTitle}
-                    </p>
-                  </>
-                )}
-
-                <label className="absolute bottom-4 right-4 z-20 cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 bg-[#09132B]/90 backdrop-blur-md border border-[#26B868]/70 text-[11px] tracking-[0.15em] uppercase text-[#26B868] rounded-sm hover:bg-[#169C53] hover:text-white transition-colors shadow-lg">
-                  <Upload className="w-3.5 h-3.5" />
-                  <span>{founderPhoto ? 'Change Portrait' : 'Upload Founder Portrait'}</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleFounderPhotoUpload}
-                    className="hidden"
-                  />
-                </label>
+                <img src={founderPhoto} alt="Mr. Suraj Katira — Founder & Director, Northway Educational Consultancy" className="absolute inset-0 w-full h-full object-cover" />
               </div>
             </div>
           </Reveal>
