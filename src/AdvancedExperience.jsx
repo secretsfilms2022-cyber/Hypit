@@ -10,6 +10,9 @@ export default function AdvancedExperience({ destinations=[], countryExperience=
   const [budget,setBudget]=useState('₹10–20L');
   const [selected,setSelected]=useState(['uk','canada','australia']);
   const [visaFilter,setVisaFilter]=useState('All');
+  const [lab,setLab]=useState('Universities');
+  const [budgetMode,setBudgetMode]=useState('Mid-range');
+  const [days,setDays]=useState(7);
 
   const data=useMemo(()=>destinations.map(d=>({...d,experience:countryExperience[d.id],visas:visaOptions[d.id]?.visas||[]})),[destinations,countryExperience,visaOptions]);
   const results=useMemo(()=>{const q=query.trim().toLowerCase();return (q?data.filter(d=>[d.name,d.shortLabel,d.experience?.capital].filter(Boolean).join(' ').toLowerCase().includes(q)):data).slice(0,10)},[query,data]);
@@ -68,6 +71,24 @@ export default function AdvancedExperience({ destinations=[], countryExperience=
       </div>
     </section>
 
+    <section className="relative overflow-hidden rounded-[38px] border border-white/10 bg-[#040A18] p-6 sm:p-10 shadow-[0_30px_100px_rgba(0,0,0,.25)]">
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_15%_10%,rgba(53,199,255,.09),transparent_28%),radial-gradient(circle_at_85%_90%,rgba(41,217,138,.09),transparent_30%)]"/>
+      <div className="relative">
+        <div className="flex flex-wrap items-end justify-between gap-5 mb-8">
+          <div><p className="text-[10px] tracking-[.3em] uppercase text-[#29D98A] font-bold">Northway Global Journey Lab</p><h2 className="mt-2 text-3xl sm:text-5xl font-semibold tracking-tight">Everything you need to choose with confidence.</h2><p className="mt-3 max-w-3xl text-sm leading-7 text-white/50">Research destinations, discover academic directions, model indicative budgets, build a trip and compare your shortlist — in one interactive workspace.</p></div>
+          <div className="hidden md:flex items-center gap-2 rounded-full border border-white/10 bg-white/[.03] px-3 py-2 text-[10px] uppercase tracking-[.16em] text-white/35"><Sparkles className="w-3.5 h-3.5 text-[#D8B56A]"/> Premium discovery suite</div>
+        </div>
+        <div className="flex flex-wrap gap-2 mb-7">
+          {['Universities','Budget Planner','Itinerary','Compare','Guide'].map(x=><button key={x} onClick={()=>setLab(x)} className={lab===x?'px-4 py-2.5 rounded-full bg-white text-[#06101F] text-xs font-bold shadow-lg':'px-4 py-2.5 rounded-full border border-white/10 text-white/45 text-xs hover:text-white hover:border-white/20 transition'}>{x}</button>)}
+        </div>
+        {lab==='Universities'&&<UniversityExplorer data={data} onOpenCountry={onOpenCountry}/>}
+        {lab==='Budget Planner'&&<BudgetPlanner data={data} mode={budgetMode} setMode={setBudgetMode}/>}
+        {lab==='Itinerary'&&<ItineraryBuilder data={data} days={days} setDays={setDays}/>}
+        {lab==='Compare'&&<ComparisonMatrix data={data}/>}
+        {lab==='Guide'&&<NorthwayGuide data={data} onContact={onContact} onOpenCountry={onOpenCountry}/>}
+      </div>
+    </section>
+
     <section className="rounded-[34px] border border-white/10 bg-gradient-to-br from-[#0A1633] to-[#07101F] p-6 sm:p-10">
       <div className="flex flex-wrap items-end justify-between gap-5 mb-7"><div><p className="text-[10px] tracking-[.28em] uppercase text-[#29D98A] font-bold">Immigration intelligence</p><h2 className="mt-2 text-3xl sm:text-4xl font-semibold">Visa options, without the guesswork.</h2></div><ShieldCheck className="w-8 h-8 text-[#29D98A]"/></div>
       <div className="flex flex-wrap gap-2 mb-6">{['All','Study','Work','Tourism','Business','Family','Residency','Transit'].map(x=><button key={x} onClick={()=>setVisaFilter(x)} className={visaFilter===x?'px-3 py-2 rounded-full bg-[#29D98A] text-[#04111f] text-xs font-bold':'px-3 py-2 rounded-full border border-white/10 text-white/45 text-xs'}>{x}</button>)}</div>
@@ -109,3 +130,53 @@ function JourneyStudio({data,onOpenCountry,onContact}) {
 }
 
 function Row({icon,label,value}) { return <div className="flex items-center gap-3"><span className="text-[#29D98A] [&>svg]:w-4 [&>svg]:h-4">{icon}</span><span className="text-white/35">{label}</span><span className="ml-auto text-white/70 text-right">{value}</span></div>; }
+
+function UniversityExplorer({data,onOpenCountry}) {
+  const [q,setQ]=useState('');
+  const [field,setField]=useState('All');
+  const fields=['All','Computer Science','Engineering','Business','Healthcare','Management'];
+  const rows=data.filter(d=>!q||d.name.toLowerCase().includes(q.toLowerCase())||d.experience?.capital?.toLowerCase().includes(q.toLowerCase())).slice(0,8);
+  return <div>
+    <div className="grid md:grid-cols-[1fr_auto] gap-3 mb-5">
+      <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[.035] px-4 py-3"><Search className="w-4 h-4 text-[#29D98A]"/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search destination, city or academic direction..." className="w-full bg-transparent outline-none text-sm text-white placeholder:text-white/25"/></div>
+      <select value={field} onChange={e=>setField(e.target.value)} className="rounded-2xl border border-white/10 bg-[#0A1633] px-4 py-3 text-sm text-white/70 outline-none">{fields.map(x=><option key={x}>{x}</option>)}</select>
+    </div>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">{rows.map((d,i)=><article key={d.id} className="group overflow-hidden rounded-[26px] border border-white/10 bg-white/[.03]">
+      <div className="relative h-40 overflow-hidden"><img src={d.experience?.gallery?.[i%Math.max(1,d.experience?.gallery?.length||1)]||d.image} alt="" loading="lazy" className="w-full h-full object-cover opacity-70 group-hover:scale-105 transition duration-700"/><div className="absolute inset-0 bg-gradient-to-t from-[#040A18] to-transparent"/><span className="absolute top-3 left-3 rounded-full border border-white/15 bg-black/30 backdrop-blur px-2.5 py-1 text-[9px] text-white/70">{d.experience?.flag||'🌍'} {d.shortLabel}</span></div>
+      <div className="p-4"><h3 className="font-semibold">{d.name}</h3><p className="mt-1 text-xs text-white/40">{d.experience?.capital||'Capital'} • {d.region}</p><div className="mt-4 flex flex-wrap gap-1.5"><span className="px-2 py-1 rounded-full bg-[#29D98A]/10 text-[#29D98A] text-[9px]">Research</span><span className="px-2 py-1 rounded-full bg-[#35C7FF]/10 text-[#35C7FF] text-[9px]">Global</span><span className="px-2 py-1 rounded-full bg-white/[.05] text-white/45 text-[9px]">Explore</span></div><button onClick={()=>onOpenCountry?.(d.id)} className="mt-4 w-full py-2.5 rounded-xl border border-white/10 text-xs font-semibold hover:border-[#29D98A]/30">Open destination <ArrowRight className="inline w-3.5 h-3.5 ml-1"/></button></div>
+    </article>)}</div>
+    <p className="mt-5 text-[10px] text-white/30">This explorer is a destination-discovery layer, not a live university database. Verify programme availability, fees and entry criteria with the institution.</p>
+  </div>;
+}
+
+function BudgetPlanner({data,mode,setMode}) {
+  const [country,setCountry]=useState(data[0]?.id||'');
+  const d=data.find(x=>x.id===country)||data[0];
+  const base={Budget:[65000,35000,15000,10000],['Mid-range']:[120000,55000,25000,20000],Luxury:[260000,110000,60000,45000]}[mode];
+  const labels=['Accommodation','Food','Local transport','Activities'];
+  const total=base.reduce((a,b)=>a+b,0);
+  return <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-5">
+    <div className="rounded-[28px] border border-white/10 bg-white/[.035] p-6"><p className="text-[10px] uppercase tracking-[.2em] text-white/30">Indicative planning model</p><h3 className="mt-2 text-2xl font-semibold">What might your travel style look like?</h3><div className="mt-5 flex gap-2">{['Budget','Mid-range','Luxury'].map(x=><button key={x} onClick={()=>setMode(x)} className={mode===x?'px-3 py-2 rounded-xl bg-[#29D98A] text-[#04111f] text-xs font-bold':'px-3 py-2 rounded-xl border border-white/10 text-xs text-white/50'}>{x}</button>)}</div><select value={country} onChange={e=>setCountry(e.target.value)} className="mt-5 w-full rounded-xl border border-white/10 bg-[#0A1633] p-3 text-sm text-white/70">{data.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select><div className="mt-6 rounded-2xl bg-gradient-to-br from-[#16A765]/15 to-[#35C7FF]/10 border border-white/10 p-5"><p className="text-xs text-white/40">Illustrative monthly planning total</p><p className="mt-1 text-3xl font-semibold">₹{total.toLocaleString('en-IN')}</p><p className="mt-2 text-[10px] text-white/30">Planning-only estimate. Actual costs vary by city, season, lifestyle, exchange rates and destination.</p></div></div>
+    <div className="rounded-[28px] border border-white/10 bg-[#07142B] p-6"><div className="flex items-center justify-between"><div><p className="text-[10px] uppercase tracking-[.2em] text-[#29D98A]">Cost composition</p><h3 className="mt-1 text-xl font-semibold">{d?.name||'Destination'}</h3></div><span className="text-2xl">💰</span></div><div className="mt-7 space-y-5">{labels.map((x,i)=><div key={x}><div className="flex justify-between text-xs mb-2"><span className="text-white/55">{x}</span><span className="text-white/75">₹{base[i].toLocaleString('en-IN')}</span></div><div className="h-2 rounded-full bg-white/[.06] overflow-hidden"><div className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-[#29D98A]" style={{width:(base[i]/Math.max(...base)*100)+'%'}}/></div></div>)}</div></div>
+  </div>;
+}
+
+function ItineraryBuilder({data,days,setDays}) {
+  const [country,setCountry]=useState(data[0]?.id||'');
+  const d=data.find(x=>x.id===country)||data[0]; const places=d?.experience?.places||[]; const chosen=places.slice(0,days===3?3:days===7?7:10);
+  return <div><div className="flex flex-wrap gap-2 mb-5">{data.slice(0,10).map(x=><button key={x.id} onClick={()=>setCountry(x.id)} className={country===x.id?'px-3 py-2 rounded-xl bg-[#29D98A] text-[#04111f] text-xs font-bold':'px-3 py-2 rounded-xl border border-white/10 text-white/45 text-xs'}>{x.experience?.flag||'🌍'} {x.shortLabel}</button>)}<div className="ml-auto flex gap-2">{[3,7,10,14].map(x=><button key={x} onClick={()=>setDays(x)} className={days===x?'px-3 py-2 rounded-xl bg-white text-[#06101F] text-xs font-bold':'px-3 py-2 rounded-xl border border-white/10 text-white/45 text-xs'}>{x} days</button>)}</div></div><div className="rounded-[28px] border border-white/10 bg-white/[.03] p-5"><div className="flex items-end justify-between gap-4 mb-6"><div><p className="text-[10px] uppercase tracking-[.2em] text-[#29D98A]">Journey sketch</p><h3 className="mt-1 text-2xl font-semibold">{days}-day {d?.name||'destination'} experience</h3></div><span className="text-[10px] text-white/30">Indicative itinerary</span></div><div className="grid md:grid-cols-2 xl:grid-cols-4 gap-3">{Array.from({length:days},(_,i)=>{const p=chosen[i%Math.max(1,chosen.length)];return <div key={i} className="rounded-2xl border border-white/10 bg-black/15 p-4"><div className="flex items-center gap-2"><span className="w-8 h-8 rounded-full bg-[#29D98A]/10 text-[#29D98A] flex items-center justify-center text-[10px] font-bold">{String(i+1).padStart(2,'0')}</span><span className="text-[10px] uppercase tracking-[.15em] text-white/30">Day {i+1}</span></div><h4 className="mt-4 text-sm font-semibold">{p?.[0]||d?.experience?.capital||'Explore the destination'}</h4><p className="mt-2 text-xs leading-5 text-white/40">{p?.[1]||'Discover local culture, food and signature experiences.'}</p><div className="mt-4 text-[10px] text-[#D8B56A]">📍 Explore • 🍽️ Local food • 📸 Story</div></div>})}</div></div></div>;
+}
+
+function ComparisonMatrix({data}) {
+  const [ids,setIds]=useState(data.slice(0,3).map(x=>x.id));
+  const selected=data.filter(x=>ids.includes(x.id));
+  const toggle=id=>setIds(p=>p.includes(id)?(p.length>2?p.filter(x=>x!==id):p):(p.length<4?[...p,id]:p));
+  return <div><div className="flex flex-wrap gap-2 mb-5">{data.map(d=><button key={d.id} onClick={()=>toggle(d.id)} className={ids.includes(d.id)?'px-3 py-2 rounded-full bg-[#29D98A]/12 border border-[#29D98A]/30 text-[#29D98A] text-xs':'px-3 py-2 rounded-full border border-white/10 text-white/40 text-xs'}>{d.experience?.flag||'🌍'} {d.shortLabel}</button>)}</div><div className="overflow-x-auto rounded-[26px] border border-white/10"><table className="w-full min-w-[720px] text-left"><thead className="bg-white/[.04]"><tr><th className="p-4 text-[10px] uppercase tracking-[.18em] text-white/30">Dimension</th>{selected.map(d=><th key={d.id} className="p-4 text-sm">{d.experience?.flag||'🌍'} {d.name}</th>)}</tr></thead><tbody>{[['Capital',d=>d.experience?.capital||'—'],['Continent',d=>d.experience?.continent||d.region||'—'],['Currency',d=>d.experience?.currency||'—'],['Visa routes',d=>String(d.visas.length)],['Gallery highlights',d=>String(d.experience?.gallery?.length||0)],['Major cities',d=>(d.experience?.majorCities||[]).slice(0,3).join(' • ')||'Explore country guide']].map(([k,fn])=><tr key={k} className="border-t border-white/10"><td className="p-4 text-xs text-white/35">{k}</td>{selected.map(d=><td key={d.id} className="p-4 text-sm text-white/65">{fn(d)}</td>)}</tr>)}</tbody></table></div><p className="mt-4 text-[10px] text-white/30">Comparison is for discovery. Visa, admissions, tuition and immigration decisions should be based on current official sources.</p></div>;
+}
+
+function NorthwayGuide({data,onContact,onOpenCountry}) {
+  const [q,setQ]=useState(''); const [answer,setAnswer]=useState(null);
+  const prompts=['Which destination should I explore for study?','Show me countries with tourism appeal.','Which countries should I compare first?'];
+  const ask=(text)=>{setQ(text);const lower=text.toLowerCase();let matches=data;if(lower.includes('tour'))matches=data.filter(d=>['uk','australia','uae','france','italy'].includes(d.id));if(lower.includes('compare'))matches=data.slice(0,4);setAnswer(matches.slice(0,4));};
+  return <div className="grid lg:grid-cols-[1fr_.8fr] gap-5"><div className="rounded-[28px] border border-white/10 bg-white/[.035] p-6"><div className="flex items-center gap-3"><span className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#29D98A] flex items-center justify-center"><Sparkles className="w-5 h-5 text-white"/></span><div><p className="text-[10px] uppercase tracking-[.2em] text-[#29D98A]">Northway Guide</p><h3 className="text-xl font-semibold">Ask your next question</h3></div></div><div className="mt-6 flex flex-wrap gap-2">{prompts.map(x=><button key={x} onClick={()=>ask(x)} className="text-left px-3 py-2 rounded-xl border border-white/10 text-xs text-white/50 hover:text-white">{x}</button>)}</div><div className="mt-4 flex gap-2"><input value={q} onChange={e=>setQ(e.target.value)} onKeyDown={e=>e.key==='Enter'&&ask(q)} placeholder="Ask about countries, study, work or tourism..." className="flex-1 rounded-xl border border-white/10 bg-black/15 px-4 py-3 text-sm outline-none placeholder:text-white/20"/><button onClick={()=>ask(q)} className="px-4 rounded-xl bg-[#29D98A] text-[#04111f] font-bold"><Search className="w-4 h-4"/></button></div>{answer&&<div className="mt-6 grid sm:grid-cols-2 gap-3">{answer.map(d=><button key={d.id} onClick={()=>onOpenCountry?.(d.id)} className="text-left rounded-2xl border border-white/10 bg-black/15 p-4 hover:border-[#29D98A]/30"><span className="text-2xl">{d.experience?.flag||'🌍'}</span><p className="mt-2 font-semibold">{d.name}</p><p className="text-xs text-white/40 mt-1">{d.experience?.capital} • {d.experience?.continent}</p></button>)}</div>}</div><div className="rounded-[28px] border border-[#D8B56A]/20 bg-[#D8B56A]/[.04] p-6"><p className="text-[10px] uppercase tracking-[.2em] text-[#D8B56A]">Human guidance matters</p><h3 className="mt-2 text-2xl font-semibold">Ready to turn research into a plan?</h3><p className="mt-3 text-sm leading-6 text-white/50">Use this discovery layer to shortlist ideas, then speak with Northway for profile-specific guidance and current official requirements.</p><div className="mt-6 space-y-3 text-xs text-white/60"><div>01 — Shortlist destinations</div><div>02 — Review academic & visa requirements</div><div>03 — Validate your profile with guidance</div><div>04 — Build your application plan</div></div><button onClick={onContact} className="mt-7 w-full py-3.5 rounded-xl bg-gradient-to-r from-[#D8B56A] to-[#F0D99B] text-[#1A1407] font-bold text-xs uppercase tracking-[.15em]">Talk to Northway</button></div></div>;
+}
