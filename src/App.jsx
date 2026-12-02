@@ -370,7 +370,7 @@ const CountryExperience = ({ dest }) => {
   if (!data) return null;
 
   return (
-    <div className="space-y-16">
+    <div className="space-y-16 country-experience-shell">
       <section className="relative overflow-hidden rounded-2xl border border-[#26B868]/30 bg-gradient-to-br from-[#11224D] via-[#09132B] to-[#0b1735] p-6 sm:p-8 lg:p-10 shadow-2xl">
         <div className="relative grid lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7">
@@ -2425,7 +2425,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#09132B] text-white font-sans antialiased selection:bg-[#169C53] selection:text-white overflow-x-hidden">
+    <div className="min-h-screen bg-[#09132B] text-white font-sans antialiased selection:bg-[#169C53] selection:text-white overflow-x-hidden northway-app-shell">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
         
