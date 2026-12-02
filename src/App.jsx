@@ -266,6 +266,157 @@ const DESTINATIONS = [
   }
 ];
 
+
+/* ============================================================================
+   NORTHWAY COUNTRY DISCOVERY — VISUAL TRAVEL GUIDE DATA
+   ============================================================================ */
+const COUNTRY_EXPERIENCE = {
+  uk: {
+    flag:'🇬🇧', capital:'London', continent:'Europe', currency:'Pound sterling (GBP)',
+    language:'English is predominant; Welsh, Scottish Gaelic and Irish also have official status in parts of the UK',
+    population:'≈69M', timezone:'Multiple UK time zones', area:'≈243,000 km²', dial:'+44',
+    landmark:'Big Ben & the Palace of Westminster',
+    storyTitle:'AN ISLAND STORY WRITTEN IN STONE, SEA AND SCHOLARSHIP',
+    story:'Britain’s story stretches from prehistoric monuments and Roman roads to medieval castles, industrial cities and a modern multicultural society. Its universities, museums and historic streets sit alongside a creative culture that continues to evolve. For a visitor, the magic is often in the contrast: centuries-old architecture beside contemporary neighbourhoods, royal heritage beside independent music and food scenes, and dramatic countryside within reach of major cities.',
+    culture:['Royal and civic traditions','Literature, theatre and live music','Football and cricket culture','Historic pubs, markets and afternoon tea','Multicultural city life'],
+    etiquette:['Queue politely and respect personal space.','Be punctual for appointments.','Use polite greetings in formal settings.','Follow local rules around photography and heritage sites.'],
+    food:[['Fish & chips','Across the UK','A classic takeaway tradition associated with British coastal and urban life.'],['Sunday roast','Across the UK','A long-running family meal built around roasted meat or a vegetarian alternative, vegetables and gravy.'],['Cornish pasty','Cornwall','A portable pastry with deep roots in Cornish working culture.'],['Full English breakfast','Across England','A hearty breakfast tradition with many regional variations.']],
+    history:[['Prehistory','Ancient Britain','Stonehenge and other prehistoric landscapes reveal sophisticated communities long before written records.'],['43 CE','Roman Britain','The Roman conquest transformed parts of Britain through roads, towns, forts and trade networks.'],['1066','Norman Conquest','The Norman victory reshaped England’s monarchy, castles, landholding and architecture.'],['1215','Magna Carta','The charter became a landmark in the long development of constitutional ideas and limits on royal power.'],['18th–19th centuries','Industrial Revolution','Britain became a centre of industrialisation, transforming cities, manufacturing, transport and global trade.'],['20th–21st centuries','Modern United Kingdom','The UK experienced two world wars, decolonisation, major social change and the growth of a highly diverse modern society.']],
+    places:[['London','Capital & history','Westminster, Tower Bridge, museums and neighbourhood culture.'],['Edinburgh','History & festivals','Castle, Old Town and a celebrated cultural calendar.'],['Oxford','Academic heritage','Historic colleges, libraries and riverside scenery.'],['Bath','Roman & Georgian heritage','Roman Baths and elegant Georgian architecture.'],['York','Medieval history','City walls, York Minster and atmospheric historic streets.'],['Lake District','Nature','Lakes, mountains, villages and literary heritage.'],['Scottish Highlands','Adventure','Dramatic landscapes, lochs, castles and outdoor experiences.'],['Cornwall','Coast & culture','Cliffs, beaches, fishing villages and the Cornish landscape.'],['Liverpool','Music & maritime history','Waterfront heritage and the story of The Beatles.'],['Cambridge','Academic heritage','Historic colleges, river punting and university traditions.']],
+    gallery:['https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1533929736458-ca588d08c8be?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1529655683826-8c5e0f8a1c3f?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1494783367193-149034c05e8f?auto=format&fit=crop&w=1400&q=82'],
+    galleryLabels:['London skyline','Westminster','Historic architecture','English countryside','Coastal landscape','Lake District mood','Scottish Highlands','Ancient woodland','Sunset landscape','Historic city detail'],
+    itinerary:['London — Westminster, museums & Thames','Oxford/Cambridge — academic heritage','Bath & Cotswolds — architecture and countryside','York — medieval centre','Edinburgh — Old Town & castle','Highlands — lochs and mountain scenery','Liverpool — maritime & music history']
+  },
+  canada: {
+    flag:'🇨🇦', capital:'Ottawa', continent:'North America', currency:'Canadian dollar (CAD)',
+    language:'English and French are the official languages of Canada', population:'≈41M', timezone:'Multiple time zones', area:'≈9.98M km²', dial:'+1',
+    landmark:'Parliament Hill / Canadian Rockies',
+    storyTitle:'A VAST COUNTRY WHERE CULTURE MEETS THE WILD',
+    story:'Canada’s story begins with Indigenous nations whose societies, languages and relationships with the land long predate European settlement. French and British colonial histories, confederation, immigration and the growth of provinces and territories shaped the modern country. Today, visitors encounter historic cities, Indigenous cultural experiences, multicultural neighbourhoods, Atlantic coastlines, prairie landscapes and immense mountain wilderness.',
+    culture:['First Nations, Inuit and Métis cultures','English-French bilingual heritage','Multicultural urban communities','Ice hockey and winter traditions','Outdoor and national-park culture'],
+    etiquette:['Respect Indigenous cultural sites and community guidance.','Dress for rapidly changing weather in many regions.','Be considerate of wildlife and maintain distance.','Tipping is customary in many service settings.'],
+    food:[['Poutine','Quebec','Fries, cheese curds and gravy became a beloved Canadian comfort food.'],['Butter tart','Ontario & beyond','A classic sweet pastry with many family and regional variations.'],['Nanaimo bar','British Columbia','A layered no-bake dessert associated with Nanaimo.'],['Atlantic seafood','Atlantic Canada','Coastal communities are celebrated for lobster, mussels and other seafood.']],
+    history:[['Thousands of years ago','Indigenous civilizations','First Nations and Inuit societies developed distinct languages, governance, economies and cultural traditions across the land.'],['16th–17th centuries','French exploration & settlement','French exploration and settlement expanded through the St. Lawrence and Great Lakes regions.'],['1763','British rule expands','The Treaty of Paris transferred French territories in North America to Britain after the Seven Years’ War.'],['1867','Confederation','The Dominion of Canada was created with four founding provinces under the British North America Act.'],['1870–1905','Westward expansion','Manitoba, British Columbia, the territories, Saskatchewan and Alberta were incorporated into the developing federation.'],['1949–1999','Modern federation','Newfoundland joined in 1949 and Nunavut was created in 1999, completing major stages of Canada’s modern territorial story.']],
+    places:[['Toronto','City & culture','Canada’s largest city, with diverse neighbourhoods, museums and waterfront views.'],['Vancouver','City & nature','A Pacific city framed by mountains and ocean.'],['Montreal','Culture & food','French-Canadian culture, festivals, architecture and a celebrated food scene.'],['Quebec City','Historic heritage','Old Québec, fortifications and distinctive French colonial architecture.'],['Ottawa','Capital & museums','Parliament Hill, national museums and the Rideau Canal.'],['Banff','Mountain wilderness','Rocky Mountain scenery, lakes and outdoor adventures.'],['Jasper','Nature','Wide mountain landscapes, wildlife and dark-sky experiences.'],['Niagara Falls','Natural attraction','One of North America’s most recognisable waterfalls.'],['Whistler','Adventure','Mountain sports, forests and year-round outdoor activities.'],['Prince Edward Island','Coastal escape','Red cliffs, beaches, seafood and literary heritage.']],
+    gallery:['https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1519832979-6fa011b87667?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1503614472-8c93d56e92ce?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1534430480872-3498386e7856?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1494783367193-149034c05e8f?auto=format&fit=crop&w=1400&q=82'],
+    galleryLabels:['Canadian cityscape','Toronto architecture','Rocky Mountains','Lake landscape','Mountain panorama','Banff region','Jasper region','Waterfall experience','Outdoor adventure','Coastal Canada'],
+    itinerary:['Toronto — city & culture','Niagara — waterfall day','Ottawa — capital & museums','Montreal — food & culture','Quebec City — old town','Banff — Rockies','Jasper — wilderness','Vancouver — Pacific coast']
+  },
+  australia: {
+    flag:'🇦🇺', capital:'Canberra', continent:'Oceania', currency:'Australian dollar (AUD)',
+    language:'English is the predominant language', population:'≈27M', timezone:'Multiple Australian time zones', area:'≈7.69M km²', dial:'+61',
+    landmark:'Sydney Opera House / Uluru',
+    storyTitle:'AN ANCIENT CONTINENT WITH A MODERN, OCEAN-FACING SPIRIT',
+    story:'Australia is shaped by one of the world’s oldest continuous cultures, extraordinary biodiversity, vast landscapes and a comparatively young modern state. First Nations peoples have cared for Country for tens of thousands of years. European colonisation, migration, gold-rush expansion and federation transformed the continent, while contemporary Australia has become one of the world’s most culturally diverse societies.',
+    culture:['First Nations cultures and Country','Multicultural cities','Beach and outdoor lifestyle','Australian sport and arts','Strong café and food culture'],
+    etiquette:['Respect Traditional Custodians and cultural protocols.','Do not enter restricted Indigenous sites without permission.','Take sun, heat and water safety seriously.','Protect wildlife and follow park rules.'],
+    food:[['Meat pie','Across Australia','A classic savoury pastry found in bakeries, sporting grounds and cafés.'],['Barramundi','Northern Australia','A popular native fish often featured in contemporary Australian cuisine.'],['Pavlova','Australia & New Zealand','A meringue-based dessert central to a long-running trans-Tasman food debate.'],['Lamington','Australia','Sponge cake coated in chocolate and coconut, a familiar Australian sweet.']],
+    history:[['65,000+ years ago','First Nations Australia','Traditional Owners developed deep cultural, ecological and spiritual relationships with Country across the continent.'],['1770','Cook’s voyage','James Cook charted the east coast and claimed it for Britain, within a much older Indigenous history.'],['1788','First Fleet & colony','The First Fleet established a British penal colony at Port Jackson in New South Wales.'],['1850s','Gold rush era','Gold discoveries accelerated migration, urban growth, infrastructure and economic change.'],['1901','Federation','The six colonies federated to form the Commonwealth of Australia.'],['20th–21st centuries','Modern multicultural Australia','War, migration, industrial growth, Indigenous recognition movements and global connections shaped contemporary Australia.']],
+    places:[['Sydney','Harbour city','Opera House, Harbour Bridge, beaches and a major cultural scene.'],['Melbourne','Food & culture','Laneways, galleries, sport, coffee and contemporary arts.'],['Great Barrier Reef','Marine wonder','Coral ecosystems, islands and marine experiences.'],['Uluru','Sacred landscape','A globally recognised sandstone monolith with profound Anangu cultural significance.'],['Great Ocean Road','Coastal road trip','Cliffs, beaches, rainforest and the Twelve Apostles.'],['Tasmania','Wilderness','World Heritage landscapes, historic sites and distinctive wildlife.'],['Kakadu','Nature & culture','Wetlands, rock art and rich Aboriginal cultural heritage.'],['Perth','Western coast','Indian Ocean beaches, urban parks and access to Western Australian landscapes.'],['Brisbane','River city','Warm climate, arts, food and access to Queensland attractions.'],['Kangaroo Island','Wildlife','A major nature destination with distinctive Australian wildlife.']],
+    gallery:['https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d4?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1545048702-79362596cdc9?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1494233892892-84542a694e72?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1494783367193-149034c05e8f?auto=format&fit=crop&w=1400&q=82'],
+    galleryLabels:['Sydney harbour','Sydney skyline','Coastal Australia','Urban architecture','Australian culture','Natural landscape','Beach escape','Outback mood','National-park scenery','Wild landscape'],
+    itinerary:['Sydney — harbour & beaches','Blue Mountains — nature','Melbourne — food & culture','Great Ocean Road — coastal drive','Uluru — Red Centre','Cairns — reef gateway','Great Barrier Reef — marine day','Brisbane/Gold Coast — Queensland']
+  },
+  usa: {
+    flag:'🇺🇸', capital:'Washington, D.C.', continent:'North America', currency:'US dollar (USD)',
+    language:'English is predominant; the United States has no single federally designated official language', population:'≈340M', timezone:'Multiple time zones', area:'≈9.83M km²', dial:'+1',
+    landmark:'Statue of Liberty / Grand Canyon',
+    storyTitle:'A CONTINENT-SIZED COLLECTION OF STORIES',
+    story:'The United States contains an enormous range of landscapes and histories. Indigenous nations shaped the continent long before European colonisation. Colonial settlements, revolution, westward expansion, immigration, industrialisation, civil rights movements and technological innovation all contributed to the modern American story. For travellers, that history is visible in monuments and museums as well as in music, food, architecture and national parks.',
+    culture:['Indigenous nations and cultures','Immigrant communities','Music traditions from jazz to hip-hop','Film, sports and popular culture','Regional food identities'],
+    etiquette:['Tipping is customary in many service settings.','Respect personal space and local rules.','National parks have strict conservation guidance.','Cultural norms vary significantly by region.'],
+    food:[['Barbecue','Regional','Distinct regional styles make barbecue a major part of American food culture.'],['New York pizza','New York','A globally recognised city food with a strong local identity.'],['Southern gumbo','Louisiana','A rich dish reflecting Louisiana’s layered cultural history.'],['Thanksgiving foods','Nationwide','A major family and cultural tradition with regional variations.']],
+    history:[['Pre-contact','Indigenous nations','Hundreds of Indigenous nations developed diverse societies, economies, languages and political traditions.'],['1600s–1700s','Colonial America','European colonies developed along the Atlantic coast, with complex relationships and conflicts involving Indigenous peoples.'],['1776','Declaration of Independence','Thirteen colonies declared independence from Great Britain.'],['1787–1789','Constitutional era','The Constitution established the federal framework of the United States and the new government began operating.'],['1861–1865','Civil War','The Civil War transformed the Union and ended legal slavery, followed by a difficult Reconstruction era.'],['20th–21st centuries','Modern America','Industrialisation, world wars, civil rights, mass immigration, technological innovation and cultural change reshaped the nation.']],
+    places:[['New York City','Urban icon','Museums, Broadway, neighbourhoods, skyline and the Statue of Liberty.'],['Washington, D.C.','History & government','National monuments, museums and the centre of federal government.'],['Grand Canyon','Natural wonder','A vast geological landscape carved by the Colorado River.'],['Los Angeles','Film & culture','Hollywood, beaches, museums and a huge creative economy.'],['San Francisco','Bay city','Golden Gate views, neighbourhood culture and Pacific scenery.'],['New Orleans','Music & food','Jazz heritage, Creole culture and distinctive architecture.'],['Yellowstone','National park','Geothermal features, wildlife and dramatic landscapes.'],['Las Vegas','Entertainment','Entertainment, design, hospitality and desert landscapes.'],['Chicago','Architecture & food','Lakefront skyline, architecture and deep cultural history.'],['Hawai‘i','Island culture & nature','Volcanic landscapes, ocean experiences and rich Native Hawaiian heritage.']],
+    gallery:['https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1522083165195-3424ed129620?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=82'],
+    galleryLabels:['New York','Urban America','City skyline','San Francisco','American landscape','Coastal America','Desert journey','Mountain landscape','National parks','Grand landscapes'],
+    itinerary:['New York — iconic city','Washington — museums & monuments','Philadelphia — early American history','Chicago — architecture & food','New Orleans — music & culture','Grand Canyon — nature','Los Angeles — film & coast','San Francisco — Bay & culture']
+  },
+  europe: {
+    flag:'🇪🇺', capital:'Brussels (EU institutions)', continent:'Europe', currency:'Euro in many countries; national currencies vary',
+    language:'Hundreds of languages across Europe', population:'≈740M', timezone:'Multiple time zones', area:'≈10.2M km²', dial:'Varies by country',
+    landmark:'European historic cities & heritage landscapes',
+    storyTitle:'A CONTINENT WHERE EVERY BORDER OPENS ANOTHER STORY',
+    story:'Europe is best understood as a collection of distinct countries rather than a single culture. Ancient civilisations, Roman networks, medieval kingdoms, Renaissance cities, scientific revolutions, industrialisation and modern European integration left layers of history across the continent. A short journey can move from one language, cuisine and architectural tradition to another, making Europe uniquely rich for cultural discovery.',
+    culture:['Deep regional diversity','Museums and performing arts','Historic city centres','Distinct culinary traditions','European festivals and public squares'],
+    etiquette:['Check country-specific customs before travelling.','Public transport etiquette varies by city.','Respect religious and historic sites.','Carry appropriate identification and follow local regulations.'],
+    food:[['Italian regional cuisine','Italy','Regional recipes and local ingredients define Italian culinary identity.'],['French pastries','France','Baking and pastry traditions are deeply woven into French food culture.'],['Paella','Spain','A rice dish strongly associated with Valencia and Spanish culinary identity.'],['German breads & sausages','Germany','Regional bread and sausage traditions vary widely across Germany.']],
+    history:[['Ancient era','Greece, Rome & many cultures','Classical Greek, Roman, Celtic, Germanic and other societies shaped European languages, law, philosophy and institutions.'],['Medieval period','Kingdoms & cities','Christian kingdoms, Islamic Iberia, Byzantine influence and expanding trade cities shaped medieval Europe.'],['14th–17th centuries','Renaissance & scientific change','Art, printing, exploration and new scientific ideas transformed European intellectual life.'],['18th–19th centuries','Revolutions & industrialisation','Political revolutions and industrialisation changed states, cities, economies and social structures.'],['1914–1945','World wars','Two world wars transformed borders, societies and global power relationships.'],['1945–today','European integration','Post-war reconstruction led to new forms of cooperation, including the European Union, alongside continued national identities.']],
+    places:[['Paris','Art & architecture','Museums, boulevards, cuisine and iconic landmarks.'],['Rome','Ancient history','Colosseum, Roman Forum, Vatican heritage and layered city history.'],['Barcelona','Architecture & culture','Gaudí, Mediterranean life and distinctive Catalan culture.'],['Amsterdam','Canals & museums','Canals, cycling culture and world-class art collections.'],['Prague','Historic city','Old Town, castle views and Central European architecture.'],['Swiss Alps','Mountain escape','Lakes, villages and dramatic Alpine scenery.'],['Santorini','Island landscape','Caldera views, villages and Aegean scenery.'],['Vienna','Music & imperial heritage','Palaces, classical music and cafés.'],['Iceland','Nature & adventure','Volcanic landscapes, waterfalls and geothermal experiences.'],['Scotland','Heritage & wilderness','Castles, highlands, islands and literary history.']],
+    gallery:['https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1522083165195-3424ed129620?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=82'],
+    galleryLabels:['Paris','European city','Architecture','Historic Europe','Rome','Mediterranean','European culture','Alpine mood','Mountain scenery','Countryside'],
+    itinerary:['Paris — art & history','Amsterdam — canals & museums','Rome — ancient world','Florence — Renaissance','Barcelona — architecture','Swiss Alps — mountains','Vienna — music & palaces','Prague — old city']
+  },
+  'new-zealand': {
+    flag:'🇳🇿', capital:'Wellington', continent:'Oceania', currency:'New Zealand dollar (NZD)',
+    language:'English, Māori and New Zealand Sign Language have official status', population:'≈5.3M', timezone:'New Zealand Time', area:'≈268,000 km²', dial:'+64',
+    landmark:'Milford Sound / Aoraki Mount Cook',
+    storyTitle:'ISLANDS OF MOUNTAINS, OCEANS AND LIVING MĀORI HERITAGE',
+    story:'New Zealand’s identity is inseparable from its Māori heritage, dramatic geography and relatively recent waves of migration. Polynesian settlement established deep cultural roots, followed by European contact, the Treaty of Waitangi and the development of a modern nation. Today the country is celebrated for outdoor landscapes, adventure travel, film locations, food and a strong connection to nature.',
+    culture:['Māori language and traditions','Whānau and community values','Outdoor adventure culture','Pacific and European influences','Rugby and sporting traditions'],
+    etiquette:['Learn and pronounce Māori place names respectfully.','Follow conservation rules and leave natural areas as you found them.','Respect marae and cultural spaces.','Weather can change quickly; plan outdoor activities carefully.'],
+    food:[['Hāngi','Māori tradition','Food cooked using heated earth ovens, representing an important cultural food experience.'],['Pavlova','Trans-Tasman tradition','A meringue dessert strongly associated with both Australia and New Zealand.'],['Green-lipped mussels','Coastal cuisine','A well-known New Zealand seafood product.'],['Meat pie','Everyday food','A popular savoury pastry found throughout the country.']],
+    history:[['13th–14th centuries','Polynesian settlement','Māori ancestors settled Aotearoa and developed distinct iwi, hapū, language and cultural traditions.'],['1642','European contact','Abel Tasman recorded European contact with Aotearoa, though sustained settlement came later.'],['1840','Treaty of Waitangi','The Treaty became a foundational document in the relationship between Māori and the British Crown, with enduring historical significance.'],['19th century','Colonisation & settlement','European settlement expanded alongside conflict, land pressures and major social and economic change.'],['20th century','Nation-building','New Zealand developed a distinctive national identity through political reform, migration, war service and social policy.'],['Modern era','Bicultural & multicultural identity','Māori cultural revitalisation, Pacific communities and global migration continue to shape contemporary New Zealand.']],
+    places:[['Auckland','Harbour city','Volcanic landscapes, islands, food and a major multicultural population centre.'],['Wellington','Capital & culture','Museums, waterfront, creative industries and political history.'],['Queenstown','Adventure','Mountains, lakes and a huge range of outdoor activities.'],['Milford Sound','Fiordland','Waterfalls, cliffs and one of the country’s most famous scenic journeys.'],['Rotorua','Māori culture & geothermal','Geothermal landscapes and important cultural experiences.'],['Aoraki / Mount Cook','Alpine landscape','Glaciers, mountains and some of New Zealand’s clearest skies.'],['Christchurch','Garden city','Rebuilding, gardens and a gateway to the South Island.'],['Waiheke Island','Island escape','Beaches, vineyards and coastal scenery near Auckland.'],['Abel Tasman','Coastal nature','Golden beaches, forest and walking/kayaking experiences.'],['Dunedin','Heritage & wildlife','Scottish-influenced heritage, wildlife and dramatic southern coastline.']],
+    gallery:['https://images.unsplash.com/photo-1507699622108-4be3abd695ad?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1469521669194-babb45599def?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1400&q=82','https://images.unsplash.com/photo-1494783367193-149034c05e8f?auto=format&fit=crop&w=1400&q=82'],
+    galleryLabels:['New Zealand coast','Alpine scenery','Island landscape','Adventure landscape','Lake country','Southern Alps','Mountain wilderness','Green landscapes','Forest','Coastal escape'],
+    itinerary:['Auckland — city & islands','Rotorua — geothermal & culture','Wellington — museums & waterfront','Christchurch — gardens','Queenstown — adventure','Aoraki/Mount Cook — mountains','Milford Sound — fiordland','Abel Tasman — coast']
+  }
+};
+
+const CountryExperience = ({ dest }) => {
+  const data = COUNTRY_EXPERIENCE[dest.id];
+  const [lightbox, setLightbox] = useState(null);
+  if (!data) return null;
+
+  return (
+    <div className="space-y-16">
+      <section className="relative overflow-hidden rounded-2xl border border-[#26B868]/30 bg-gradient-to-br from-[#11224D] via-[#09132B] to-[#0b1735] p-6 sm:p-8 lg:p-10 shadow-2xl">
+        <div className="relative grid lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7">
+            <div className="flex items-center gap-4 mb-5"><div className="text-5xl sm:text-6xl">{data.flag}</div><div><p className="text-[10px] tracking-[0.28em] uppercase text-[#26B868] font-bold">Country Discovery</p><h2 className="font-serif text-3xl sm:text-4xl text-white">{dest.name}</h2></div></div>
+            <p className="font-serif text-xl text-[#26B868] italic mb-6">{data.storyTitle}</p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {[['Capital',data.capital],['Continent',data.continent],['Currency',data.currency],['Language',data.language]].map(([label,value])=><div key={label} className="rounded-xl border border-white/10 bg-white/[0.04] p-3"><p className="text-[9px] uppercase tracking-[0.2em] text-[#26B868] mb-1">{label}</p><p className="text-xs text-white/85 leading-snug">{value}</p></div>)}
+            </div>
+          </div>
+          <div className="lg:col-span-5"><div className="grid grid-cols-2 gap-3">{[['Population',data.population],['Time zone',data.timezone],['Area',data.area],['Dial code',data.dial]].map(([label,value])=><div key={label} className="rounded-xl bg-[#09132B]/80 border border-[#26B868]/20 p-5 hover:border-[#26B868]/60 transition-colors"><p className="text-[9px] uppercase tracking-[0.18em] text-white/50 mb-2">{label}</p><p className="text-sm font-semibold text-[#26B868]">{value}</p></div>)}</div></div>
+        </div>
+      </section>
+
+      <section>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7"><div><p className="text-[10px] uppercase tracking-[0.28em] text-[#26B868] font-bold">10 Cinematic Views</p><h2 className="font-serif text-3xl sm:text-4xl text-white">SEE {dest.name.toUpperCase()} BEFORE YOU GO</h2></div><p className="text-xs text-white/55 max-w-md">Curated visual references for landmarks, landscapes, architecture and travel atmosphere.</p></div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          {data.gallery.map((src,i)=><button key={src} onClick={()=>setLightbox(i)} className={"group relative overflow-hidden rounded-xl border border-white/10 bg-[#11224D] text-left "+(i===0?'md:col-span-2 md:row-span-2 ':'')+(i===3?'md:col-span-2':'')}><SafeImage src={src} alt={dest.name+' — '+data.galleryLabels[i]} className="w-full h-44 md:h-52 object-cover group-hover:scale-110 transition-transform duration-700"/><div className="absolute inset-0 bg-gradient-to-t from-[#09132B]/90 via-transparent to-transparent opacity-80"/><div className="absolute left-3 right-3 bottom-3"><p className="text-[10px] uppercase tracking-[0.16em] text-[#26B868] font-semibold">{String(i+1).padStart(2,'0')}</p><p className="text-sm font-medium text-white">{data.galleryLabels[i]}</p></div></button>)}
+        </div>
+      </section>
+
+      <section className="grid lg:grid-cols-12 gap-8">
+        <div className="lg:col-span-8 rounded-2xl bg-[#11224D]/75 border border-[#26B868]/20 p-7 sm:p-9"><p className="text-[10px] uppercase tracking-[0.28em] text-[#26B868] font-bold mb-3">The Story Behind {dest.name}</p><h2 className="font-serif text-3xl text-white mb-5">{data.storyTitle}</h2><p className="text-white/80 leading-8 text-base">{data.story}</p></div>
+        <div className="lg:col-span-4 rounded-2xl bg-gradient-to-br from-[#169C53]/20 to-[#11224D] border border-[#26B868]/25 p-7"><p className="text-[10px] uppercase tracking-[0.28em] text-[#26B868] font-bold mb-4">Visitor Essentials</p><p className="text-sm text-white/80 mb-3"><strong className="text-white">Famous landmark:</strong> {data.landmark}</p><p className="text-sm text-white/80 mb-3"><strong className="text-white">Dial code:</strong> {data.dial}</p><p className="text-sm text-white/70">Build your route around the cities, landscapes and experiences that match your travel style.</p></div>
+      </section>
+
+      <section><p className="text-[10px] uppercase tracking-[0.28em] text-[#26B868] font-bold mb-3">Visual History</p><h2 className="font-serif text-3xl sm:text-4xl text-white mb-8">HOW THE COUNTRY BECAME WHAT IT IS</h2><div className="relative pl-6 sm:pl-10"><div className="absolute left-2.5 sm:left-4 top-0 bottom-0 w-px bg-gradient-to-b from-[#26B868] via-[#26B868]/40 to-transparent"/><div className="space-y-6">{data.history.map(([date,title,story],i)=><Reveal key={date+title} delay={i*50}><article className="relative rounded-2xl bg-[#11224D]/70 border border-white/10 p-5 sm:p-7 hover:border-[#26B868]/50 transition-all"><span className="absolute -left-[1.15rem] sm:-left-[1.65rem] top-7 w-4 h-4 rounded-full bg-[#E11D2E] border-2 border-[#09132B]"/><div className="flex flex-col sm:flex-row gap-3 sm:gap-7"><div className="sm:w-28 shrink-0 text-[#26B868] font-bold text-sm">{date}</div><div><h3 className="font-serif text-xl text-white mb-1">{title}</h3><p className="text-sm text-white/70 leading-relaxed">{story}</p></div></div></article></Reveal>)}</div></div></section>
+
+      <section className="grid lg:grid-cols-2 gap-8">
+        <div className="rounded-2xl bg-[#11224D]/70 border border-white/10 p-7"><p className="text-[10px] uppercase tracking-[0.28em] text-[#26B868] font-bold mb-3">Culture & People</p><h2 className="font-serif text-3xl text-white mb-6">WHAT MAKES IT FEEL LIKE HOME?</h2><div className="grid sm:grid-cols-2 gap-3 mb-7">{data.culture.map(item=><div key={item} className="p-4 rounded-xl bg-[#09132B]/70 border border-white/10 text-sm text-white/80">{item}</div>)}</div><h3 className="font-serif text-xl text-[#26B868] mb-3">Things Visitors Should Know</h3><ul className="space-y-2">{data.etiquette.map(x=><li key={x} className="flex gap-2 text-sm text-white/70"><CheckCircle2 className="w-4 h-4 text-[#26B868] shrink-0 mt-0.5"/>{x}</li>)}</ul></div>
+        <div className="rounded-2xl bg-gradient-to-br from-[#11224D] to-[#09132B] border border-[#26B868]/20 p-7"><p className="text-[10px] uppercase tracking-[0.28em] text-[#26B868] font-bold mb-3">Food & Cuisine</p><h2 className="font-serif text-3xl text-white mb-6">TASTE THE STORY</h2><div className="space-y-3">{data.food.map(([dish,region,story])=><div key={dish} className="p-4 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#26B868]/40 transition-colors"><div className="flex items-start justify-between gap-3"><h3 className="font-semibold text-white">{dish}</h3><span className="text-[9px] uppercase tracking-[0.16em] text-[#26B868]">{region}</span></div><p className="text-xs text-white/65 mt-1.5 leading-relaxed">{story}</p></div>)}</div></div>
+      </section>
+
+      <section><div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8"><div><p className="text-[10px] uppercase tracking-[0.28em] text-[#26B868] font-bold">Tourism Guide</p><h2 className="font-serif text-3xl sm:text-4xl text-white">TOP 10 PLACES TO EXPERIENCE</h2></div><p className="text-xs text-white/55 max-w-md">A starting shortlist. Always check official opening hours, seasonal access and local travel advisories before visiting.</p></div><div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">{data.places.map(([name,category,desc],i)=><article key={name} className="group rounded-2xl overflow-hidden border border-white/10 bg-[#11224D]/70 hover:border-[#26B868]/60 hover:-translate-y-1 transition-all"><div className="relative h-36 overflow-hidden"><SafeImage src={data.gallery[i]} alt={name+' travel destination'} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/><span className="absolute top-2 left-2 px-2 py-1 bg-[#09132B]/80 backdrop-blur rounded text-[9px] text-[#26B868] font-bold">#{String(i+1).padStart(2,'0')}</span></div><div className="p-4"><p className="text-[9px] uppercase tracking-[0.14em] text-[#26B868] mb-1">{category}</p><h3 className="font-serif text-lg text-white">{name}</h3><p className="text-xs text-white/60 leading-relaxed mt-2">{desc}</p></div></article>)}</div></section>
+
+      <section className="rounded-2xl overflow-hidden border border-[#26B868]/30 bg-gradient-to-br from-[#11224D] via-[#09132B] to-[#11224D]"><div className="p-7 sm:p-10"><p className="text-[10px] uppercase tracking-[0.28em] text-[#26B868] font-bold mb-3">Fantastic Tourist Stories</p><h2 className="font-serif text-3xl sm:text-4xl text-white mb-8">DON'T JUST VISIT. KNOW THE STORY.</h2><div className="grid md:grid-cols-2 gap-5">{data.places.slice(0,4).map(([name,category,desc],i)=><article key={name} className="p-6 rounded-2xl bg-black/20 border border-white/10 hover:border-[#26B868]/50 transition-colors"><div className="flex items-center gap-3 mb-4"><span className="text-2xl">{['📖','✨','🧭','🎬'][i]}</span><div><p className="text-[9px] uppercase tracking-[0.16em] text-[#26B868]">{category}</p><h3 className="font-serif text-xl text-white">{name}</h3></div></div><p className="text-sm text-white/70 leading-relaxed">Imagine arriving here with no checklist—only curiosity. {desc} The destination becomes more memorable when you understand the people, history and landscape behind what you see. Take time to walk, listen, taste something local and let the place reveal its character rather than rushing through it.</p><div className="mt-4 flex flex-wrap gap-2 text-[9px] uppercase tracking-[0.12em] text-white/50"><span>📸 Scenic viewpoint</span><span>•</span><span>🕐 Check seasonal access</span></div></article>)}</div></div></section>
+
+      <section><p className="text-[10px] uppercase tracking-[0.28em] text-[#26B868] font-bold mb-3">Journey Planner</p><h2 className="font-serif text-3xl sm:text-4xl text-white mb-7">BUILD YOUR PERFECT ITINERARY</h2><div className="grid md:grid-cols-2 xl:grid-cols-4 gap-4">{[['3 DAYS','Fast highlights',data.itinerary.slice(0,3)],['7 DAYS','Classic experience',data.itinerary.slice(0,7)],['10 DAYS','Deep exploration',data.itinerary.slice(0,8)],['14 DAYS','Slow travel',data.itinerary]].map(([days,label,items])=><div key={days} className="rounded-2xl bg-[#11224D]/70 border border-white/10 p-5"><div className="flex items-end justify-between mb-4"><h3 className="font-serif text-2xl text-white">{days}</h3><span className="text-[9px] uppercase tracking-[0.14em] text-[#26B868]">{label}</span></div><ol className="space-y-2">{items.map((item,i)=><li key={item} className="text-xs text-white/70 flex gap-2"><span className="text-[#26B868] font-bold">{i+1}.</span>{item}</li>)}</ol></div>)}</div></section>
+
+      <section className="relative overflow-hidden rounded-2xl border border-[#26B868]/35 bg-gradient-to-r from-[#169C53]/15 via-[#11224D] to-[#09132B] p-7 sm:p-10"><div className="relative z-10 max-w-3xl"><p className="text-[10px] uppercase tracking-[0.28em] text-[#26B868] font-bold mb-3">From Inspiration to Action</p><h2 className="font-serif text-3xl sm:text-4xl text-white mb-4">READY TO EXPERIENCE {dest.name.toUpperCase()}?</h2><p className="text-sm sm:text-base text-white/70 leading-relaxed mb-7">Explore the country, then speak with Northway about study, career or visa guidance. Visa rules and entry requirements can change, so final decisions should always be based on current official information.</p><div className="flex flex-wrap gap-3"><button onClick={()=>navigateTo('contact',{destinationName:dest.name,service:'Study Abroad'})} className="px-5 py-3 bg-[#169C53] hover:bg-[#26B868] rounded-xl text-xs font-bold tracking-[0.16em] uppercase transition-colors">Explore Visa Options</button><a href={BRAND.whatsappHref} target="_blank" rel="noopener noreferrer" className="px-5 py-3 border border-[#26B868]/60 text-[#26B868] hover:bg-[#169C53]/15 rounded-xl text-xs font-bold tracking-[0.16em] uppercase transition-colors">Talk to Northway</a><button onClick={()=>navigateTo('contact',{destinationName:dest.name,service:'Travel / Consultation'})} className="px-5 py-3 border border-white/15 text-white hover:border-[#26B868] rounded-xl text-xs font-bold tracking-[0.16em] uppercase transition-colors">Plan Your Journey</button></div></div></section>
+
+      {lightbox !== null && <div className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-sm flex items-center justify-center p-4" onClick={()=>setLightbox(null)}><button onClick={()=>setLightbox(null)} className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 text-white text-xl">×</button><div className="max-w-5xl w-full" onClick={e=>e.stopPropagation()}><SafeImage src={data.gallery[lightbox]} alt={data.galleryLabels[lightbox]} className="w-full max-h-[78vh] object-contain rounded-xl"/><div className="flex items-center justify-between mt-3"><button onClick={()=>setLightbox((lightbox-1+data.gallery.length)%data.gallery.length)} className="px-4 py-2 bg-white/10 rounded-lg text-white">← Previous</button><p className="text-sm text-white/75">{data.galleryLabels[lightbox]}</p><button onClick={()=>setLightbox((lightbox+1)%data.gallery.length)} className="px-4 py-2 bg-white/10 rounded-lg text-white">Next →</button></div></div></div>}
+    </div>
+  );
+};
+
+
 const WHY_CHOOSE_PILLARS = [
   { icon: Users, title: 'Personalised Counselling', desc: 'Tailored one-on-one sessions focused on your academic background and individual goals.' },
   { icon: GraduationCap, title: 'Student-Focused Guidance', desc: 'Advice centred strictly on the student’s long-term academic and career interests.' },
@@ -805,6 +956,7 @@ export default function App() {
 
   useEffect(() => {
     const revealTargets = document.querySelectorAll('section, .service-card-3d');
+    revealTargets.forEach((el) => el.classList.add('nw-reveal'));
     if (!('IntersectionObserver' in window)) {
       revealTargets.forEach((el) => el.classList.add('nw-inview'));
       return;
@@ -1330,113 +1482,31 @@ export default function App() {
     const dest = DESTINATIONS.find((d) => d.id === selectedDestId) || DESTINATIONS[0];
     return (
       <div className="bg-[#09132B] text-white min-h-screen pt-20">
-        <div className="relative h-[420px] sm:h-[480px] flex items-end overflow-hidden border-b border-[#26B868]/30">
-          <SafeImage
-            src={dest.image}
-            alt={dest.name}
-            className="absolute inset-0 w-full h-full object-cover opacity-55"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#09132B] via-[#09132B]/70 to-[#09132B]/40" />
-          <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 pb-12">
-            <button
-              onClick={() => navigateTo('destinations')}
-              className="inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#26B868] hover:text-white mb-6 transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>All Study Destinations</span>
-            </button>
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white mb-3">
-              Study in {dest.name}
-            </h1>
-            <p className="font-serif text-lg sm:text-xl text-[#26B868] italic">
-              {dest.tagline}
-            </p>
+        <div className="relative min-h-[500px] sm:min-h-[580px] flex items-end overflow-hidden border-b border-[#26B868]/30">
+          <SafeImage src={dest.image} alt={dest.name} className="absolute inset-0 w-full h-full object-cover opacity-55 animate-hero-zoom" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#09132B] via-[#09132B]/72 to-[#09132B]/25" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(38,184,104,.18),transparent_35%)]" />
+          <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 pb-14">
+            <button onClick={() => navigateTo('destinations')} className="inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#26B868] hover:text-white mb-7 transition-colors"><ArrowLeft className="w-4 h-4" /><span>All Study Destinations</span></button>
+            <div className="flex items-end gap-5"><span className="text-5xl sm:text-7xl">{COUNTRY_EXPERIENCE[dest.id]?.flag || '🌍'}</span><div><p className="text-[10px] tracking-[0.28em] uppercase text-[#26B868] font-bold mb-2">Northway Country Guide</p><h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl text-white mb-3">Study in {dest.name}</h1><p className="font-serif text-lg sm:text-xl text-[#26B868] italic">{dest.tagline}</p></div></div>
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 lg:py-24">
-          <div className="grid lg:grid-cols-12 gap-12">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 lg:py-20">
+          <div className="mb-12 grid lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-8"><p className="text-[10px] uppercase tracking-[0.28em] text-[#26B868] font-bold mb-3">Study + Tourism + History</p><h2 className="font-serif text-3xl sm:text-4xl text-white mb-5">YOUR NORTHWAY GUIDE TO {dest.name.toUpperCase()}</h2><p className="text-white/75 text-base sm:text-lg leading-relaxed">{dest.overview}</p></div>
+            <div className="lg:col-span-4 rounded-2xl bg-[#11224D]/80 border border-[#26B868]/25 p-6"><p className="text-[10px] uppercase tracking-[0.22em] text-[#26B868] font-bold mb-4">Quick Actions</p><div className="grid gap-2.5"><button onClick={() => navigateTo('contact',{destinationName:dest.name,service:'Study Abroad'})} className="py-3 bg-[#169C53] hover:bg-[#26B868] rounded-xl text-xs font-bold tracking-[0.15em] uppercase">Visa Information</button><button onClick={() => navigateTo('contact',{destinationName:dest.name,service:'Travel / Consultation'})} className="py-3 border border-[#26B868]/55 text-[#26B868] hover:bg-[#169C53]/15 rounded-xl text-xs font-bold tracking-[0.15em] uppercase">Plan Your Journey</button></div></div>
+          </div>
+
+          <CountryExperience dest={dest} />
+
+          <div className="mt-16 grid lg:grid-cols-12 gap-12">
             <div className="lg:col-span-8 space-y-10">
-              <div>
-                <h2 className="font-serif text-2xl sm:text-3xl text-[#26B868] mb-4">Overview</h2>
-                <p className="text-[#E5ECF6]/85 text-base sm:text-lg leading-relaxed">
-                  {dest.overview}
-                </p>
-              </div>
-
-              <div className="p-8 bg-[#11224D]/75 border border-[#26B868]/25 rounded-sm">
-                <h3 className="font-serif text-2xl text-white mb-5">Academic System Highlights</h3>
-                <ul className="space-y-4">
-                  {dest.academicHighlights.map((item, i) => (
-                    <li key={i} className="flex items-start gap-3 text-[#E5ECF6]/85">
-                      <CheckCircle2 className="w-5 h-5 text-[#26B868] shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="p-8 bg-[#11224D]/75 border border-[#26B868]/25 rounded-sm">
-                <h3 className="font-serif text-2xl text-white mb-5">General Admission & Documentation Considerations</h3>
-                <ul className="space-y-4">
-                  {dest.admissionConsiderations.map((item, i) => (
-                    <li key={i} className="flex items-start gap-3 text-[#E5ECF6]/85">
-                      <FileCheck className="w-5 h-5 text-[#26B868] shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="p-6 bg-[#169C53]/10 border-l-2 border-[#26B868] rounded-r-sm">
-                <h4 className="font-serif text-xl text-[#26B868] mb-2">How Northway Assists</h4>
-                <p className="text-[#E5ECF6]/85 leading-relaxed mb-3">{dest.northwaySupport}</p>
-                <p className="text-xs text-[#E5ECF6]/60 italic">
-                  Note: Admission and visa decisions are made exclusively by the respective educational institutions and government immigration authorities.
-                </p>
-              </div>
+              <div className="p-8 bg-[#11224D]/75 border border-[#26B868]/25 rounded-2xl"><h3 className="font-serif text-2xl text-white mb-5">Academic System Highlights</h3><ul className="space-y-4">{dest.academicHighlights.map((item,i)=><li key={i} className="flex items-start gap-3 text-white/80"><CheckCircle2 className="w-5 h-5 text-[#26B868] shrink-0 mt-0.5"/><span>{item}</span></li>)}</ul></div>
+              <div className="p-8 bg-[#11224D]/75 border border-[#26B868]/25 rounded-2xl"><h3 className="font-serif text-2xl text-white mb-5">General Admission & Documentation Considerations</h3><ul className="space-y-4">{dest.admissionConsiderations.map((item,i)=><li key={i} className="flex items-start gap-3 text-white/80"><FileCheck className="w-5 h-5 text-[#26B868] shrink-0 mt-0.5"/><span>{item}</span></li>)}</ul></div>
+              <div className="p-6 bg-[#169C53]/10 border-l-2 border-[#26B868] rounded-r-xl"><h4 className="font-serif text-xl text-[#26B868] mb-2">How Northway Assists</h4><p className="text-white/80 leading-relaxed mb-3">{dest.northwaySupport}</p><p className="text-xs text-white/50 italic">Admission and visa decisions are made by the respective educational institutions and government immigration authorities.</p></div>
             </div>
-
-            <div className="lg:col-span-4 space-y-6">
-              <div className="p-8 bg-[#11224D] border border-[#26B868]/35 rounded-sm sticky top-28">
-                <h3 className="font-serif text-2xl text-white mb-3">
-                  Planning for {dest.name}?
-                </h3>
-                <p className="text-sm text-[#E5ECF6]/80 leading-relaxed mb-6">
-                  Schedule a personalised consultation with Northway Educational Consultancy to discuss your eligibility, courses, and application roadmap.
-                </p>
-                <button
-                  onClick={() => navigateTo('contact', { destinationName: dest.name, service: 'Study Abroad' })}
-                  className="w-full py-4 bg-gradient-to-r from-[#169C53] to-[#26B868] text-white font-semibold text-xs tracking-[0.2em] uppercase rounded-sm hover:opacity-95 transition-opacity mb-3"
-                >
-                  Enquire About {dest.shortLabel}
-                </button>
-                <a
-                  href={BRAND.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3.5 border border-[#26B868]/60 text-[#26B868] text-xs tracking-[0.2em] uppercase font-medium rounded-sm flex items-center justify-center gap-2 hover:bg-[#169C53]/15 transition-colors"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>WhatsApp Guidance</span>
-                </a>
-
-                <div className="mt-8 pt-6 border-t border-white/10">
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#26B868] mb-3">Other Destinations</p>
-                  <div className="flex flex-wrap gap-2">
-                    {DESTINATIONS.filter((d) => d.id !== dest.id).map((other) => (
-                      <button
-                        key={other.id}
-                        onClick={() => openDestination(other.id)}
-                        className="px-3 py-1.5 text-xs bg-[#09132B] border border-[#1B3168] text-[#E5ECF6]/80 hover:border-[#26B868] hover:text-[#26B868] rounded-sm transition-colors"
-                      >
-                        {other.name}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
+            <div className="lg:col-span-4"><div className="p-7 bg-[#11224D] border border-[#26B868]/35 rounded-2xl sticky top-28 shadow-2xl"><p className="text-[10px] uppercase tracking-[0.22em] text-[#26B868] font-bold mb-3">Northway Consultation</p><h3 className="font-serif text-2xl text-white mb-3">Planning for {dest.name}?</h3><p className="text-sm text-white/70 leading-relaxed mb-6">Discuss study options, admissions, documentation and the official visa process with Northway.</p><button onClick={() => navigateTo('contact',{destinationName:dest.name,service:'Study Abroad'})} className="w-full py-4 bg-gradient-to-r from-[#169C53] to-[#26B868] text-white font-bold text-xs tracking-[0.2em] uppercase rounded-xl">Book a Consultation</button><a href={BRAND.whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-3 w-full py-3.5 border border-[#26B868]/60 text-[#26B868] text-xs tracking-[0.2em] uppercase font-medium rounded-xl flex items-center justify-center gap-2"><MessageCircle className="w-4 h-4"/>WhatsApp Guidance</a></div></div>
           </div>
         </div>
       </div>
