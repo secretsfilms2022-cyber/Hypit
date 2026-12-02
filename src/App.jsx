@@ -1182,8 +1182,6 @@ export default function App() {
       navigateTo('contact', { service: quickService, destinationName: destObj.name });
     }
   };
-    reader.readAsDataURL(file);
-  };
 
   // ============================================================================
   // SECTION RENDERERS
