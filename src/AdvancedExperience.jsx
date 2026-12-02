@@ -57,6 +57,17 @@ export default function AdvancedExperience({ destinations=[], countryExperience=
       <div className="grid md:grid-cols-3 xl:grid-cols-4 gap-4">{compare.map(d=><article key={d.id} className="rounded-[28px] border border-white/10 bg-white/[.035] p-5 hover:-translate-y-1 transition-transform"><div className="text-3xl">{d.experience?.flag||'🌍'}</div><h3 className="mt-3 font-semibold">{d.name}</h3><p className="text-xs text-white/40 mt-1">{d.experience?.capital} • {d.experience?.currency}</p><div className="mt-5 space-y-3 text-xs"><Row icon={<GraduationCap/>} label="Study" value="Pathways"/><Row icon={<BriefcaseBusiness/>} label="Career" value="Explore"/><Row icon={<Plane/>} label="Tourism" value={(d.experience?.gallery?.length||0)+' highlights'}/><Row icon={<ShieldCheck/>} label="Visa" value={d.visas.length+' routes'}/></div><button onClick={()=>onOpenCountry?.(d.id)} className="mt-5 w-full rounded-xl border border-white/10 py-2.5 text-xs font-semibold hover:border-[#29D98A]/30">Open country <ArrowRight className="inline w-3.5 h-3.5 ml-1"/></button></article>)}</div>
     </section>
 
+    <section className="relative overflow-hidden rounded-[34px] border border-white/10 bg-[#050B1D] p-6 sm:p-10">
+      <div className="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-[#35C7FF]/10 blur-3xl pointer-events-none"/>
+      <div className="relative">
+        <div className="flex flex-wrap items-end justify-between gap-5 mb-8">
+          <div><p className="text-[10px] tracking-[.28em] uppercase text-[#29D98A] font-bold">Northway Journey Studio</p><h2 className="mt-2 text-3xl sm:text-4xl font-semibold">Go deeper than a destination.</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-white/50">Switch lenses to discover study, career, visa and tourism opportunities for the countries you are considering.</p></div>
+          <div className="hidden sm:flex items-center gap-2 text-[10px] uppercase tracking-[.18em] text-white/30"><span className="w-2 h-2 rounded-full bg-[#29D98A] animate-pulse"/>Live interactive preview</div>
+        </div>
+        <JourneyStudio data={compare} onOpenCountry={onOpenCountry} onContact={onContact}/>
+      </div>
+    </section>
+
     <section className="rounded-[34px] border border-white/10 bg-gradient-to-br from-[#0A1633] to-[#07101F] p-6 sm:p-10">
       <div className="flex flex-wrap items-end justify-between gap-5 mb-7"><div><p className="text-[10px] tracking-[.28em] uppercase text-[#29D98A] font-bold">Immigration intelligence</p><h2 className="mt-2 text-3xl sm:text-4xl font-semibold">Visa options, without the guesswork.</h2></div><ShieldCheck className="w-8 h-8 text-[#29D98A]"/></div>
       <div className="flex flex-wrap gap-2 mb-6">{['All','Study','Work','Tourism','Business','Family','Residency','Transit'].map(x=><button key={x} onClick={()=>setVisaFilter(x)} className={visaFilter===x?'px-3 py-2 rounded-full bg-[#29D98A] text-[#04111f] text-xs font-bold':'px-3 py-2 rounded-full border border-white/10 text-white/45 text-xs'}>{x}</button>)}</div>
@@ -68,4 +79,33 @@ export default function AdvancedExperience({ destinations=[], countryExperience=
   </div>;
 }
 function Choice({title,value,options,onChange}) { return <div><h3 className="text-2xl font-semibold">{title}</h3><div className="mt-5 grid grid-cols-2 gap-3">{options.map(o=><button key={o} onClick={()=>onChange(o)} className={value===o?'rounded-2xl border border-[#29D98A]/40 bg-[#29D98A]/10 p-4 text-left text-sm text-[#29D98A]':'rounded-2xl border border-white/10 bg-white/[.02] p-4 text-left text-sm text-white/60 hover:text-white hover:bg-white/[.04]'}>{o}</button>)}</div></div>; }
+function JourneyStudio({data,onOpenCountry,onContact}) {
+  const [mode,setMode]=useState('Study');
+  const [active,setActive]=useState(data[0]?.id||'');
+  const country=data.find(d=>d.id===active)||data[0];
+  const exp=country?.experience;
+  const modes={
+    Study:{icon:'🎓',title:'Study lens',copy:'Explore academic direction, destination context and the next questions to ask before choosing a programme.',items:['Compare academic environments','Review destination culture & student life','Check official visa pathway information','Build a realistic shortlist']},
+    Work:{icon:'💼',title:'Career lens',copy:'Use the country experience as a starting point for understanding industries, cities and work-authorisation questions.',items:['Identify major cities & industries','Map your skills to destination goals','Review official work routes','Prepare a professional profile']},
+    Visa:{icon:'🛂',title:'Visa lens',copy:'Understand the visa terminology already mapped for this country and jump directly to official sources.',items:(country?.visas||[]).slice(0,4).map(v=>v.name)},
+    Tourism:{icon:'✈️',title:'Travel lens',copy:'Turn your destination research into a visual travel story before you decide where your next chapter begins.',items:(exp?.places||[]).slice(0,4).map(x=>x[0])}
+  };
+  const m=modes[mode]||modes.Study;
+  return <div>
+    <div className="flex flex-wrap gap-2 mb-6">{Object.keys(modes).map(x=><button key={x} onClick={()=>setMode(x)} className={mode===x?'px-4 py-2.5 rounded-full bg-[#29D98A] text-[#04111f] text-xs font-bold':'px-4 py-2.5 rounded-full border border-white/10 text-white/50 text-xs hover:text-white hover:border-white/20 transition'}>{modes[x].icon} {x}</button>)}</div>
+    <div className="grid lg:grid-cols-[.85fr_1.15fr] gap-5">
+      <div className="rounded-[28px] border border-white/10 bg-white/[.035] p-6">
+        <p className="text-[10px] uppercase tracking-[.2em] text-white/30">Your selected world</p>
+        <div className="flex flex-wrap gap-2 mt-4">{data.map(d=><button key={d.id} onClick={()=>setActive(d.id)} className={active===d.id?'px-3 py-2 rounded-xl bg-[#29D98A]/12 border border-[#29D98A]/35 text-[#29D98A] text-xs':'px-3 py-2 rounded-xl border border-white/10 text-white/45 text-xs hover:text-white'}>{d.experience?.flag||'🌍'} {d.shortLabel||d.name}</button>)}</div>
+        {country&&<div className="mt-7 overflow-hidden rounded-2xl border border-white/10 relative h-44"><img src={exp?.gallery?.[0]||exp?.image||country.image} alt={country.name} className="absolute inset-0 w-full h-full object-cover opacity-65"/><div className="absolute inset-0 bg-gradient-to-t from-[#030914] to-transparent"/><div className="absolute bottom-4 left-4"><div className="text-2xl">{exp?.flag||'🌍'}</div><h3 className="text-xl font-semibold">{country.name}</h3><p className="text-xs text-white/50">{exp?.capital} • {exp?.continent}</p></div></div>}
+      </div>
+      <div className="rounded-[28px] border border-white/10 bg-gradient-to-br from-[#0A1633] to-[#07101F] p-6">
+        <div className="flex items-start justify-between gap-5"><div><span className="text-3xl">{m.icon}</span><h3 className="mt-3 text-2xl font-semibold">{m.title}</h3><p className="mt-2 text-sm leading-6 text-white/50 max-w-xl">{m.copy}</p></div><span className="text-[10px] uppercase tracking-[.18em] text-[#29D98A] border border-[#29D98A]/20 rounded-full px-3 py-1.5">Northway lens</span></div>
+        <div className="mt-6 grid sm:grid-cols-2 gap-3">{m.items.map((item,i)=><div key={item} className="rounded-2xl border border-white/10 bg-black/15 p-4 flex gap-3"><span className="w-7 h-7 rounded-full bg-[#29D98A]/10 text-[#29D98A] flex items-center justify-center text-[10px] font-bold shrink-0">{String(i+1).padStart(2,'0')}</span><span className="text-sm text-white/70">{item}</span></div>)}</div>
+        <div className="mt-6 flex flex-wrap gap-3"><button onClick={()=>onOpenCountry?.(country?.id)} className="px-5 py-3 rounded-xl bg-gradient-to-r from-[#16A765] to-[#29D98A] text-[#04111f] text-xs font-bold">Open full country guide <ArrowRight className="inline w-4 h-4 ml-1"/></button><button onClick={onContact} className="px-5 py-3 rounded-xl border border-white/10 text-xs font-semibold hover:border-[#29D98A]/30">Talk to Northway</button></div>
+      </div>
+    </div>
+  </div>;
+}
+
 function Row({icon,label,value}) { return <div className="flex items-center gap-3"><span className="text-[#29D98A] [&>svg]:w-4 [&>svg]:h-4">{icon}</span><span className="text-white/35">{label}</span><span className="ml-auto text-white/70 text-right">{value}</span></div>; }
